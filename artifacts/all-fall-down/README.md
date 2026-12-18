@@ -35,7 +35,8 @@ outro 16. A build ends in a snare roll and a gap, then the drop.
 * `circuits/nursery-voice-vocoder.ttl`: a Valis effect placed after SAM on the `sam` track. SAM is the modulator of a 24-band vocoder and the carrier is an A minor open fifth of saws inside the circuit, so the voice sings a fixed chord and needs no MIDI. The voice is not in mixes v1 to v3; it is in the Reaper project, in mix v4, and from v6 it is a `val:recorded` part of `song.ttl` mixed by `valis-song`.
 * `wavs/`: the stems (ignored by git; rebuild with `valis-song render song.ttl`).
 
-Rebuild: `python3 ../../scripts/all-fall-down/make.py`, then `valis-song score`, `render`, `stems`, `mix song.ttl --version vN --arc`.
+Rebuild: `VALIS=~/github/valis python3 ../../scripts/all-fall-down/make.py`, then `valis-song score`, `render`, `transmission` (the voice),
+`stems`, `mix song.ttl --version vN --arc`.
 
 Notes from making it:
 
@@ -156,3 +157,19 @@ The voice is now a part of `song.ttl`: `:voice a val:Part ; val:recorded true ; 
 are no longer needed. The voice's level, -22 dB rms where it speaks, is a first guess raised 5 dB from v5 (-27), where the voice sat 13 to 16 dB under
 the mix before the section levels. **v6: -10.6 LUFS (target -10, held by the -1 dBTP ceiling), loudness range 9.6 LU.** v4 and v5 are kept. Measured, not heard.
 `scripts/all-fall-down/voicemix.py` is the v4 method and is kept for comparison.
+
+## Mix v7 (the voice rendered by Transmission)
+
+The voice is now a part played by the SAM plugin: `:voice a val:Part ; val:plugin "sam" ; val:circuit "circuits/nursery-voice-vocoder.ttl"`,
+with SAM's settings as `val:pluginSetting` (Elf voice as pitch 64, throat 110 and mouth 160, speed 54, Transport mode, step 1/4,
+start bar 1, loop off) and the words from `val:pluginSettingFile "text=voice.txt"`, all written by `make.py`. `valis-song transmission song.ttl`
+renders it without Reaper: it writes `transmission/voice.json`, a [Transmission](https://github.com/danja/transmission) project with SAM
+and the vocoder (the Valis plugin holding the circuit), and has Transmission render it to `wavs/voice.wav`. The same part gives the voice
+track in `valis-song reaper --midi`.
+
+The render follows the text: the 66 bars with words average -30.7 dB rms and the 38 bars of rests -72.6 dB (the vocoder's decay), and the
+first eight bars, which are rests, are silent. The vocoder's output level raised by hand in Reaper (see step 7) is not in the circuit, which
+does not matter to the mix, since the voice is levelled by its own rms. **v7: -10.6 LUFS, loudness range 9.5 LU, true peak -1.0 dBTP**
+(v6: -10.6 and 9.6). Section levels: intro -18.6, build 1 -12.9, drop 1 -12.8, break -15.3, build 2 -12.2, drop 2 -11.4, outro -14.6.
+The voice's gain was +8.7 dB to its -22 dB target. `mixes/all-fall-down-v7.wav` is not in git and has no `.flac` yet (no encoder on the
+machine that made it). Measured, not heard.

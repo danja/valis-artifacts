@@ -141,10 +141,14 @@ PARTS = [  # name, circuit, level dB (playing rms), pan, highpass Hz, follows
     ("riser", "nursery-wind-up-riser.ttl",     -31,  0.0,  200, None),
 ]
 
-# A part made outside Valis: the SAM speech synthesizer through nursery-voice-vocoder.ttl, played in Reaper and rendered by hand to
-# wavs/voice.wav (see README.md). It has no circuit here and no MIDI; the mix levels it like any stem.
-RECORDED = [  # name, level dB (playing rms), pan, highpass Hz
-    ("voice", -22, 0.0, 150),
+# A part a Downspout plugin plays: the SAM speech synthesizer, speaking voice.txt, through nursery-voice-vocoder.ttl.
+# `valis-song transmission song.ttl` renders it to wavs/voice.wav with Transmission; `valis-song reaper --midi` puts
+# it on a Reaper track. The settings are SAM's Elf voice (pitch 64, throat 110, mouth 160) at speed 54, in Transport
+# mode, one word to a quarter note from bar 1, not looping.
+PLUGIN_PARTS = [  # name, plugin, circuit, level dB (playing rms), pan, highpass Hz, settings, settings from files
+    ("voice", "sam", "nursery-voice-vocoder.ttl", -22, 0.0, 150,
+     ["mode=Transport", "step=1/4", "start_bar=1", "loop=false", "speed=54", "pitch=64", "throat=110", "mouth=160"],
+     ["text=voice.txt"]),
 ]
 
 # -- the harmony: A natural minor ------------------------------------------------------------------------
@@ -453,7 +457,7 @@ def turtle_song():
     out.append(":song a val:Song ;\n    val:title \"All Fall Down\" ;\n    val:tempo %d ;\n    val:score \"score.ttl\" ;\n    val:loudness -10 ;\n"
                "    val:fadeSeconds 8 ;\n    val:roomAmount 0.07 ;\n    val:roomDecay 0.35 ;\n    val:drive 1.4 ;\n"
                "    val:hasSection %s ;\n    val:hasPart %s ;\n    val:hasReturn :lead-verb ." %
-               (TEMPO, " , ".join(":" + n for n, _, _ in SECTIONS), " , ".join(":" + p[0] for p in PARTS + RECORDED)))
+               (TEMPO, " , ".join(":" + n for n, _, _ in SECTIONS), " , ".join(":" + p[0] for p in PARTS + PLUGIN_PARTS)))
     out.append("")
     for i, (n, bars, level) in enumerate(SECTIONS, 1):
         out.append(":%s a val:Section ; val:index %d ; val:bars %d ; val:level %g ." % (n, i, bars, level))
@@ -462,8 +466,13 @@ def turtle_song():
         f = " ; val:follows :%s" % follows if follows else ""
         out.append(":%s a val:Part ; val:index %d ; val:circuit \"circuits/%s\" ; val:level %g ; val:pan %g ; val:highpass %d%s ." %
                    (n, i, circuit, level, pan, hp, f))
-    for i, (n, level, pan, hp) in enumerate(RECORDED, len(PARTS) + 1):
-        out.append(":%s a val:Part ; val:index %d ; val:recorded true ; val:level %g ; val:pan %g ; val:highpass %d ." % (n, i, level, pan, hp))
+    for i, (n, plugin, circuit, level, pan, hp, settings, files) in enumerate(PLUGIN_PARTS, len(PARTS) + 1):
+        out.append(":%s a val:Part ; val:index %d ; val:plugin \"%s\" ; val:circuit \"circuits/%s\" ;\n"
+                   "    val:level %g ; val:pan %g ; val:highpass %d ;\n"
+                   "    val:pluginSetting %s ;\n"
+                   "    val:pluginSettingFile %s ." %
+                   (n, i, plugin, circuit, level, pan, hp, " , ".join('"%s"' % x for x in settings),
+                    " , ".join('"%s"' % x for x in files)))
     out.append("")
     out.append(":lead-verb a val:Return ; val:index 1 ; val:source :lead ; val:circuit \"circuits/reverb-return.ttl\" ;\n"
                "    val:level -35 ; val:pan -0.2 ; val:highpass 250 .")
