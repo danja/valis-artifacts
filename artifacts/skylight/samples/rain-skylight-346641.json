@@ -1,0 +1,28 @@
+{
+  "id": 346641,
+  "name": "Rain on Windows, Interior, B.wav",
+  "author": "InspectorJ",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://freesound.org/s/346641/",
+  "file": "rain-skylight-346641.wav",
+  "kind": "16-bit WAV decoded from the 192 kbps Ogg preview, not the original upload",
+  "license_name": "CC BY",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution_required": true,
+  "commercial_use": true,
+  "attribution": "\"Rain on Windows, Interior, B.wav\" by InspectorJ (https://freesound.org/s/346641/), CC BY (https://creativecommons.org/licenses/by/4.0/)",
+  "sha256": "7b37f9169e777d018ca6952283291a25dcaf1f2de04fe0d7cd12fe941f10d0f4",
+  "duration_seconds": 31.9081,
+  "analysis": {
+    "bpm": null,
+    "bpm_confidence": null,
+    "note_name": null,
+    "note_midi": null,
+    "note_confidence": null,
+    "tonality": null,
+    "tonality_confidence": null,
+    "loudness": -42.628,
+    "loopable": null,
+    "single_event": null
+  }
+}

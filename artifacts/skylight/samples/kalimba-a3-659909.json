@@ -1,0 +1,28 @@
+{
+  "id": 659909,
+  "name": "Kalimba.wav",
+  "author": "PanPiper5",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://freesound.org/s/659909/",
+  "file": "kalimba-a3-659909.wav",
+  "kind": "16-bit WAV decoded from the 192 kbps Ogg preview, not the original upload",
+  "license_name": "CC0 1.0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "commercial_use": true,
+  "attribution": "\"Kalimba.wav\" by PanPiper5 (https://freesound.org/s/659909/), CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
+  "sha256": "df7ea143e71680c4d4bc77a365a7579ca0509d6b0cf727d0193fa114fb1d266e",
+  "duration_seconds": 2.73439,
+  "analysis": {
+    "bpm": 178,
+    "bpm_confidence": 0.0,
+    "note_name": "A3",
+    "note_midi": 57,
+    "note_confidence": 0.998,
+    "tonality": "A minor",
+    "tonality_confidence": 0.707,
+    "loudness": -16.83,
+    "loopable": false,
+    "single_event": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "adapter": {
+    "air": 0.1570633053779602,
+    "amp_gamma": 1.054792046546936,
+    "formant_warp": 0.9956524968147278,
+    "harmonic_limit": 60.0,
+    "inharmonicity": 0.0,
+    "noise_gain_db": 1.7420920133590698,
+    "noise_tilt_db_oct": 0.0,
+    "odd_even": 0.0,
+    "tilt_db_oct": 0.0
+  },
+  "base": {
+    "model": "violin",
+    "source_sha256": "2855fb285df5f66e37e6c12eef9409318c119a7e16ab90f1d1ada37f01a0673c"
+  },
+  "blend": {
+    "amount": 0.434969961643219,
+    "model": "bassoon",
+    "source_sha256": "852971594144163cb24042d1f83c8398d6c622ab46685e51e778bc6532a98b6b"
+  },
+  "conditioning": {
+    "f0_shift_st": 0.9007067084312439,
+    "power_gamma": 1.0,
+    "power_offset_db": 0.0,
+    "vibrato_depth_st": 0.0,
+    "vibrato_rate_hz": 3.5669493675231934
+  },
+  "effect": {
+    "mod_depth_ms": 0.0,
+    "mod_mix": 0.0,
+    "mod_rate_hz": 0.5,
+    "reverb_decay_s": 1.5,
+    "reverb_mix": 0.0,
+    "reverb_tone": 0.5,
+    "tone_db": 0.0
+  },
+  "format": "downspout.genie",
+  "lineage": [
+    "db302e5d71d1bce4"
+  ],
+  "mode": "instrument",
+  "name": "Violin #93b7",
+  "performance": {
+    "attack_ms": 40.0,
+    "bend_range": 2.0,
+    "decay_ms": 200.0,
+    "glide_ms": 0.0,
+    "loudness_db": -10.0,
+    "output_db": -6.0,
+    "release_ms": 250.0,
+    "sustain": 0.800000011920929,
+    "tune_cents": 0.0,
+    "velocity_sens": 0.6000000238418579,
+    "voices": 6
+  },
+  "perturbations": [],
+  "version": 1
+}
