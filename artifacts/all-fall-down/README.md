@@ -171,10 +171,9 @@ The render follows the text: the 66 bars with words average -30.7 dB rms and the
 first eight bars, which are rests, are silent. The vocoder's output level raised by hand in Reaper (see step 7) is not in the circuit, which
 does not matter to the mix, since the voice is levelled by its own rms. **v7: -10.6 LUFS, loudness range 9.5 LU, true peak -1.0 dBTP**
 (v6: -10.6 and 9.6). Section levels: intro -18.6, build 1 -12.9, drop 1 -12.8, break -15.3, build 2 -12.2, drop 2 -11.4, outro -14.6.
-The voice's gain was +8.7 dB to its -22 dB target. `mixes/all-fall-down-v7.wav` is not in git and has no `.flac` yet (no encoder on the
-machine that made it). Measured, not heard.
+The voice's gain was +8.7 dB to its -22 dB target. `mixes/all-fall-down-v7.flac` is the mix (24-bit; the WAV is not in git). Measured, not heard.
 
-To make the FLAC: the WAV is 24-bit PCM at 48 kHz, the same as the earlier FLACs, so the `flac` encoder takes it as it is.
+To make the FLAC again from the WAV: the WAV is 24-bit PCM at 48 kHz, the same as the earlier FLACs, so the `flac` encoder takes it as it is.
 On Debian, Ubuntu or Mint, install it once with `sudo apt install flac`, then, from this directory:
 
 ```sh
