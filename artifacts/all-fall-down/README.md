@@ -173,3 +173,12 @@ does not matter to the mix, since the voice is levelled by its own rms. **v7: -1
 (v6: -10.6 and 9.6). Section levels: intro -18.6, build 1 -12.9, drop 1 -12.8, break -15.3, build 2 -12.2, drop 2 -11.4, outro -14.6.
 The voice's gain was +8.7 dB to its -22 dB target. `mixes/all-fall-down-v7.wav` is not in git and has no `.flac` yet (no encoder on the
 machine that made it). Measured, not heard.
+
+To make the FLAC: the WAV is 24-bit PCM at 48 kHz, the same as the earlier FLACs, so the `flac` encoder takes it as it is.
+On Debian, Ubuntu or Mint, install it once with `sudo apt install flac`, then, from this directory:
+
+```sh
+flac --best --verify -o mixes/all-fall-down-v7.flac mixes/all-fall-down-v7.wav
+```
+
+`--verify` decodes the result as it encodes and fails if it differs from the WAV.
