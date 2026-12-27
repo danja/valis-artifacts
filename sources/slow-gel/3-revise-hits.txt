@@ -1,0 +1,11 @@
+/song-revise artifacts/slow-gel/song.ttl Only the hits part changes. Now it plays the same three notes on the beat from the first bar, so nothing gels: they should start scattered and lock into a groove. Replace every hits pattern and every play of the hits part in score.ttl with these, and delete the old hits patterns and any pattern that no play uses. All but the scatter patterns are one bar.
+:scatter1, 4 bars: key 60 "....|....|....|....|....|..x.|....|....|....|....|....|....|....|....|....|...." ; key 62 "....|....|....|....|....|....|....|....|....|....|....|....|...x|....|....|....".
+:scatter2, 4 bars: key 60 "....|....|...x|....|....|....|....|....|....|.x..|....|....|....|....|....|...." ; key 61 "....|....|....|....|....|....|..x.|....|....|....|....|....|....|....|....|.x.." ; key 62 "....|....|....|....|...x|....|....|....|....|....|....|....|....|...x|....|....".
+:gather: key 60 "....|....|....|...x" ; key 61 "....|x...|....|....".
+:lock: key 60 "....|X...|....|X..." ; key 61 "...x|....|..x.|...." ; key 62 "....|....|....|..x.".
+:busy1: key 60 "...X|..x.|.X..|x..." ; key 61 "x..x|....|x..x|..x." ; key 62 "....|...x|....|...x".
+:busy2: key 60 "X..X|..X.|..X.|.X.." ; key 61 "..x.|x..x|.x..|x.x." ; key 62 "....|x...|....|x...".
+:busy3: key 60 "X..X|..X.|X..X|..X." ; key 61 ".x..|x..x|.x.x|x..x" ; key 62 "....|....|...x|...x".
+Velocity 90 for the scatter patterns, 100 for the others.
+Plays: drift scatter1; fog scatter1 bars 1 to 8, scatter2 bars 9 to 16; stir scatter2 bars 1 to 4, gather bars 5 to 16; pulse lock; gel lock bars 1 to 8, busy1 bars 9 to 16; break scatter2 bars 1 to 4 only; drop busy1 bars 1 to 8, busy2 bars 9 to 16, busy3 bars 17 to 24; outro scatter1 bars 5 to 8.
+Also, in drift, texture uses key 62 alone in bars 1 to 8 as now. Leave everything else as it is.
