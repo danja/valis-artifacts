@@ -21,7 +21,7 @@ The chords are Am, F, C, G, one bar each. The coda plays Am, F, G, Am.
 |---|---|---|
 | lead | Genie (Downspout), `genie/violin-s7-4.genie` | The violin model, bred with `genie_breed breed genie/violin.genie --seed 7 --distance 0.35`. The fourth variant is the darkest of the four (spectral centroid 611 Hz against the parent's 1016 Hz). Rendered through Transmission by `valis-song transmission`. One voice. |
 | kalimba | `circuits/kalimba.ttl`, a `val:Sampler` | One kalimba note from Freesound (A3, measured at +0.5 cent), played from F3 to E5. Single notes rendered through the circuit measure within 1 cent of their pitch. |
-| rain | `circuits/rain.ttl`, a `val:Sampler` | 32 seconds of rain from Freesound, laid again every 8 bars so it never stops. |
+| rainfall | `circuits/rain.ttl`, a `val:Sampler` | 32 seconds of rain from Freesound, laid again every 8 bars so it never stops. |
 | sub | `circuits/sub.ttl`, a copy of Valis's `dub-bass` | Roots and fifths. |
 | pad | `circuits/pad.ttl`, a copy of Valis's `quadra-strings` | One triad a bar. |
 | kalimbahall, leadhall | `circuits/reverb-return.ttl` | Reverb returns from the kalimba and the lead. |
@@ -37,12 +37,16 @@ The credit records are beside each file in `samples/`. `valis-song check song.tt
 
 ## Mix
 
-`mixes/skylight-v1.flac` measures -16.0 LUFS integrated, loudness range 2.6 LU and true peak -12.5 dBTP. The sections' playing levels are: rain -20.7 dB, verse -19.3 dB, song -18.9 dB, coda -20.2 dB. `valis-song stems` reports no silence where there are notes, no clipping and no non-finite samples. The lead measures C5 at +0.3 cent.
+`mixes/skylight-v2.flac` measures -16.0 LUFS integrated, loudness range 10.7 LU and true peak -3.8 dBTP. The sections' playing levels are: rain -27.2 dB, verse -20.3 dB, song -16.9 dB, coda -18.1 dB. `valis-song stems` reports no silence where there are notes, no clipping and no non-finite samples. The lead measures C5 at +0.3 cent.
+
+`mixes/skylight-v1.flac` is kept to compare, and is wrong. The rain part had the same name as the rain section, so it was mixed at the section's -2 dB and not its own -33 dB, and made up about 84% of the mix's power. In v2 the part is called rainfall, sits at -33 dB and makes up about 4%. The stems are the same.
+
+`valis-song quality` finds a clear change at every join between sections. It says that the rain, the pad and, in the coda, the sub are largely covered by the lead and each other. The rain and the pad are meant as a background under the tune, so they were left.
 
 ## Rebuilding
 
 ```
-python3 scripts/skylight/make.py                 # circuits, song, score, render, check, mix
+python3 scripts/skylight/make.py --version=v3    # circuits, song, score, render, check, mix; a version that exists is not replaced
 python3 scripts/skylight/make.py genie           # breed the Genie presets again (the same seed gives the same files)
 ```
 

@@ -53,7 +53,7 @@ CODA_TUNE = [[(0, 2, C5), (2, 1, B4), (3, 1, A4)], [(0, 3, C5), (3, 1, A4)],
 
 PARTS = [  # name, circuit, rms level dB where it plays, pan, highpass
     ("kalimba", "kalimba", -24, 0.25, 120),
-    ("rain", "rain", -33, 0.0, 200),
+    ("rainfall", "rain", -33, 0.0, 200),   # not "rain": that is a section, and one name for both mixes up their levels
     ("sub", "sub", -25, 0.0, 0),
     ("pad", "pad", -30, -0.15, 150),
 ]
@@ -170,7 +170,7 @@ def score():
         root, pad, tones = CH[chord]
         b0 = bar * 4.0
         if bar % 8 == 0:   # the rain, 32 s long, laid again every 8 bars (24 s) so it never stops
-            notes["rain"].append((b0, 8.0, 57, 90))
+            notes["rainfall"].append((b0, 8.0, 57, 90))
         if sec == "rain":  # the kalimba alone, a note a beat, climbing the chord
             for k in range(4):
                 add("kalimba", b0 + k, 1.0, tones[(k + i) % 4], 70)

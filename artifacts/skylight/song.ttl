@@ -16,7 +16,7 @@
     val:roomLowpass 6000 ;
     val:drive 1.1 ;
     val:hasSection :rain , :verse , :song , :coda ;
-    val:hasPart :kalimba , :rain , :sub , :pad , :lead ;
+    val:hasPart :kalimba , :rainfall , :sub , :pad , :lead ;
     val:hasReturn :kalimbahall , :leadhall .
 
 :rain a val:Section ; val:index 1 ; val:bars 4 ; val:level -2.0 .
@@ -25,7 +25,7 @@
 :coda a val:Section ; val:index 4 ; val:bars 4 ; val:level -1.0 .
 
 :kalimba a val:Part ; val:index 1 ; val:circuit "circuits/kalimba.ttl" ; val:level -24 ; val:pan 0.25 ; val:highpass 120 .
-:rain a val:Part ; val:index 2 ; val:circuit "circuits/rain.ttl" ; val:level -33 ; val:pan 0.0 ; val:highpass 200 .
+:rainfall a val:Part ; val:index 2 ; val:circuit "circuits/rain.ttl" ; val:level -33 ; val:pan 0.0 ; val:highpass 200 .
 :sub a val:Part ; val:index 3 ; val:circuit "circuits/sub.ttl" ; val:level -25 ; val:pan 0.0 ; val:highpass 0 .
 :pad a val:Part ; val:index 4 ; val:circuit "circuits/pad.ttl" ; val:level -30 ; val:pan -0.15 ; val:highpass 150 .
 :lead a val:Part ; val:index 5 ; val:plugin "genie" ; val:midi "midi/lead.mid" ;
