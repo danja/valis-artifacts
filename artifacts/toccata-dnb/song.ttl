@@ -1,0 +1,47 @@
+# song.ttl
+#
+# "Toccata in D minor — Drum & Bass": the layout and the mix. The notes are in score.ttl.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:toccata-dnb#> .
+
+:piece a val:Song ;
+    val:title "Toccata in D minor — Drum & Bass" ;
+    val:score "score.ttl" ;
+    val:tempo 168 ;
+    val:tonality "D minor" ;
+    val:loudness -14 ;
+    val:tailSeconds 6 ;
+    val:hasSection :intro , :toccata , :fugue , :toccata-2 , :fugue-2 , :climax , :outro ;
+    val:hasPart :kit , :bass , :pad , :keys , :lead ;
+    val:hasReturn :lead-hall ;
+    val:hasMove :pad-opens ;
+    val:hasPromise :climax-harder , :drums-heavy , :fugue-busy , :intro-thin , :outro-thins .
+
+# Sections: numbered from 1 in order. The level is a gain in dB on the whole mix.
+:intro    a val:Section ; val:index 1 ; val:bars 8 ; val:level -1.5 .
+:toccata  a val:Section ; val:index 2 ; val:bars 24 ; val:level -1.5 .
+:fugue    a val:Section ; val:index 3 ; val:bars 16 ; val:level 1.5 .
+:toccata-2 a val:Section ; val:index 4 ; val:bars 16 ; val:level -1 .
+:fugue-2  a val:Section ; val:index 5 ; val:bars 16 ; val:level 1 .
+:climax   a val:Section ; val:index 6 ; val:bars 16 ; val:level 2 .
+:outro    a val:Section ; val:index 7 ; val:bars 12 ; val:level -1 .
+
+# Parts: no part may have the name of a section. The level is the loudness of the part where it plays, in dB.
+:kit  a val:Part ; val:index 1 ; val:circuit "circuits/drum-machine.ttl" ; val:level -20 ; val:pan 0 ; val:highpass 35 .
+:bass a val:Part ; val:index 2 ; val:circuit "circuits/sh101.ttl"         ; val:level -21 ; val:pan 0 ; val:highpass 30 .
+:pad  a val:Part ; val:index 3 ; val:circuit "circuits/quadra-strings.ttl" ; val:level -29 ; val:pan -0.2 ; val:highpass 180 .
+:keys a val:Part ; val:index 4 ; val:circuit "circuits/dx7-epiano.ttl"     ; val:level -25 ; val:pan 0.3 ; val:highpass 150 .
+:lead a val:Part ; val:index 5 ; val:circuit "circuits/harp.ttl"           ; val:level -22 ; val:pan -0.1 ; val:highpass 200 .
+
+:lead-hall a val:Return ; val:source :lead ; val:circuit "circuits/reverb-return.ttl" ; val:level -32 ; val:pan 0.35 .
+
+# Moves: a knob of a part's circuit that turns while the song plays, from the start of val:section to the end of val:toSection.
+:pad-opens a val:Move ; val:part "pad" ; val:knob "brightness" ; val:section "toccata" ; val:toSection "climax" ; val:fromValue 700 ; val:toValue 3500 .
+
+# Promises: what the song sets out to do, as figures that check_song tests.
+:climax-harder a val:Promise ; val:section "fugue" ; val:than "toccata" ; val:measure "loudnessLufs" ; val:atLeast 2 .
+:drums-heavy a val:Promise ; val:part "kit" ; val:section "fugue" ; val:measure "attacksPerBeat" ; val:atLeast 3 .
+:fugue-busy a val:Promise ; val:part "lead" ; val:section "fugue" ; val:measure "attacksPerBeat" ; val:atLeast 1.2 .
+:intro-thin a val:Promise ; val:section "intro" ; val:measure "partsPlaying" ; val:atMost 3 .
+:outro-thins a val:Promise ; val:section "outro" ; val:measure "partsPlaying" ; val:atMost 2 .
