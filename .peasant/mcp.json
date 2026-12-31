@@ -1,0 +1,6 @@
+{ "mcpServers": {
+    "valis": {
+      "url": "http://localhost:7676/mcp",
+      "tools": ["build_song", "check_song", "mix_song", "find_sounds", "freesound_search", "freesound_download"]
+    }
+} }

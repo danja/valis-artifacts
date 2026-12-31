@@ -1,0 +1,26 @@
+# circuits/kalimba.ttl
+#
+# One kalimba note from Freesound ("Kalimba.wav" by PanPiper5, CC0), played across two octaves.
+# The file is named from the song's folder; Valis finds it there wherever the render is run from.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <urn:valis-artifacts:skylight-kalimba#> .
+
+:circuit a val:Circuit ;
+    rdfs:label "kalimba" ;
+    val:element :sampler , :out ;
+    val:arc :a .
+
+:sampler a val:Sampler ;
+    val:oneshot 1.0 ;
+    val:release 400.0 ;
+    val:samples """
+        file=samples/kalimba-a3-659909.wav sha256=df7ea143e71680c4d4bc77a365a7579ca0509d6b0cf727d0193fa114fb1d266e root=57 keys=0-127
+    """ .
+
+:out a val:Output .
+
+:a a val:Arc ;
+    val:from [ val:node :sampler ; val:port "out" ] ;
+    val:to   [ val:node :out     ; val:port "in"  ] .

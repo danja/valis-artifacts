@@ -1,0 +1,26 @@
+# circuits/rain.ttl
+#
+# Rain on a skylight from Freesound ("Rain on Windows, Interior, B" by InspectorJ, CC BY 4.0), at its own pitch.
+# The file is named from the song's folder; Valis finds it there wherever the render is run from.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <urn:valis-artifacts:skylight-rain#> .
+
+:circuit a val:Circuit ;
+    rdfs:label "rain" ;
+    val:element :sampler , :out ;
+    val:arc :a .
+
+:sampler a val:Sampler ;
+    val:oneshot 1.0 ;
+    val:release 1500.0 ;
+    val:samples """
+        file=samples/rain-skylight-346641.wav sha256=7b37f9169e777d018ca6952283291a25dcaf1f2de04fe0d7cd12fe941f10d0f4 root=57 key=57
+    """ .
+
+:out a val:Output .
+
+:a a val:Arc ;
+    val:from [ val:node :sampler ; val:port "out" ] ;
+    val:to   [ val:node :out     ; val:port "in"  ] .

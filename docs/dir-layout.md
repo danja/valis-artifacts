@@ -9,4 +9,5 @@
 * artifacts/[track title]/wavs/ : wav rendering
 * artifacts/[track title]/midi/ : midi files
 * artifacts/[track title]/mixes/ : mixdowns of the track
+* artifacts/[track title]/checks/ : reports of the song check, kept to compare versions
 * scripts/ : decide on a case-by-case basis, possibly put under subdir [track title]/

@@ -1,0 +1,265 @@
+{
+  "id": "http://purl.org/stuff/transmissions/valis/lead",
+  "nodes": [
+    {
+      "id": "plugin",
+      "type": "VST3Plugin",
+      "ports": {
+        "audioInputs": 2,
+        "audioOutputs": 2,
+        "midiInputs": 1,
+        "midiOutputs": 0
+      },
+      "settings": {
+        "pluginPath": "/home/danny/.vst3/genie.vst3"
+      },
+      "state": {
+        "component": "X19kcGZfc3RhdGVfYmVnaW5fXwBzb3VuZAB7CiAgImFkYXB0ZXIiOiB7CiAgICAiYWlyIjogMC4xNTcwNjMzMDUzNzc5NjAyLAogICAgImFtcF9nYW1tYSI6IDEuMDU0NzkyMDQ2NTQ2OTM2LAogICAgImZvcm1hbnRfd2FycCI6IDAuOTk1NjUyNDk2ODE0NzI3OCwKICAgICJoYXJtb25pY19saW1pdCI6IDYwLjAsCiAgICAiaW5oYXJtb25pY2l0eSI6IDAuMCwKICAgICJub2lzZV9nYWluX2RiIjogMS43NDIwOTIwMTMzNTkwNjk4LAogICAgIm5vaXNlX3RpbHRfZGJfb2N0IjogMC4wLAogICAgIm9kZF9ldmVuIjogMC4wLAogICAgInRpbHRfZGJfb2N0IjogMC4wCiAgfSwKICAiYmFzZSI6IHsKICAgICJtb2RlbCI6ICJ2aW9saW4iLAogICAgInNvdXJjZV9zaGEyNTYiOiAiMjg1NWZiMjg1ZGY1ZjY2ZTM3ZTZjMTJlZWY5NDA5MzE4YzExOWE3ZTE2YWI5MGYxZDFhZGEzN2YwMWEwNjczYyIKICB9LAogICJibGVuZCI6IHsKICAgICJhbW91bnQiOiAwLjQzNDk2OTk2MTY0MzIxOSwKICAgICJtb2RlbCI6ICJiYXNzb29uIiwKICAgICJzb3VyY2Vfc2hhMjU2IjogIjg1Mjk3MTU5NDE0NDE2M2NiMjQwNDJkMWY4M2M4Mzk4ZDZjNjIyYWI0NjY4NWU1MWU3NzhiYzY1MzJhOThiNmIiCiAgfSwKICAiY29uZGl0aW9uaW5nIjogewogICAgImYwX3NoaWZ0X3N0IjogMC45MDA3MDY3MDg0MzEyNDM5LAogICAgInBvd2VyX2dhbW1hIjogMS4wLAogICAgInBvd2VyX29mZnNldF9kYiI6IDAuMCwKICAgICJ2aWJyYXRvX2RlcHRoX3N0IjogMC4wLAogICAgInZpYnJhdG9fcmF0ZV9oeiI6IDMuNTY2OTQ5MzY3NTIzMTkzNAogIH0sCiAgImVmZmVjdCI6IHsKICAgICJtb2RfZGVwdGhfbXMiOiAwLjAsCiAgICAibW9kX21peCI6IDAuMCwKICAgICJtb2RfcmF0ZV9oeiI6IDAuNSwKICAgICJyZXZlcmJfZGVjYXlfcyI6IDEuNSwKICAgICJyZXZlcmJfbWl4IjogMC4wLAogICAgInJldmVyYl90b25lIjogMC41LAogICAgInRvbmVfZGIiOiAwLjAKICB9LAogICJmb3JtYXQiOiAiZG93bnNwb3V0LmdlbmllIiwKICAibGluZWFnZSI6IFsKICAgICJkYjMwMmU1ZDcxZDFiY2U0IgogIF0sCiAgIm1vZGUiOiAiaW5zdHJ1bWVudCIsCiAgIm5hbWUiOiAiVmlvbGluICM5M2I3IiwKICAicGVyZm9ybWFuY2UiOiB7CiAgICAiYXR0YWNrX21zIjogNDAuMCwKICAgICJiZW5kX3JhbmdlIjogMi4wLAogICAgImRlY2F5X21zIjogMjAwLjAsCiAgICAiZ2xpZGVfbXMiOiAwLjAsCiAgICAibG91ZG5lc3NfZGIiOiAtMTAuMCwKICAgICJvdXRwdXRfZGIiOiAtNi4wLAogICAgInJlbGVhc2VfbXMiOiAyNTAuMCwKICAgICJzdXN0YWluIjogMC44MDAwMDAwMTE5MjA5MjksCiAgICAidHVuZV9jZW50cyI6IDAuMCwKICAgICJ2ZWxvY2l0eV9zZW5zIjogMC42MDAwMDAwMjM4NDE4NTc5LAogICAgInZvaWNlcyI6IDYKICB9LAogICJwZXJ0dXJiYXRpb25zIjogW10sCiAgInZlcnNpb24iOiAxCn0AX19kcGZfc3RhdGVfZW5kX18AX19kcGZfcGFyYW1ldGVyc19iZWdpbl9fAHZvaWNlcwAxAF9fZHBmX3BhcmFtZXRlcnNfZW5kX18A/gA="
+      }
+    },
+    {
+      "id": "output",
+      "type": "AudioOutput",
+      "ports": {
+        "audioInputs": 2
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "plugin",
+      "to": "output",
+      "kind": "audio",
+      "fromPort": 0,
+      "toPort": 0
+    },
+    {
+      "from": "plugin",
+      "to": "output",
+      "kind": "audio",
+      "fromPort": 1,
+      "toPort": 1
+    }
+  ],
+  "transport": {
+    "sampleRate": 48000,
+    "tempoMap": [
+      {
+        "beat": 0,
+        "bpm": 80.0
+      }
+    ],
+    "positionBeats": 0,
+    "loop": null
+  },
+  "arrangement": {
+    "lengthBeats": 104.0,
+    "midiClips": [
+      {
+        "id": "part",
+        "targetNodeId": "plugin",
+        "startBeat": 0,
+        "lengthBeats": 104.0,
+        "notes": [
+          {
+            "startBeat": 47.997916666666669,
+            "durationBeats": 1.83958333333333,
+            "pitch": 76,
+            "velocity": 88,
+            "channel": 0
+          },
+          {
+            "startBeat": 49.997916666666669,
+            "durationBeats": 0.918749999999996,
+            "pitch": 74,
+            "velocity": 96,
+            "channel": 0
+          },
+          {
+            "startBeat": 51.002083333333331,
+            "durationBeats": 0.918750000000003,
+            "pitch": 72,
+            "velocity": 94,
+            "channel": 0
+          },
+          {
+            "startBeat": 52.006250000000001,
+            "durationBeats": 2.760416666666664,
+            "pitch": 69,
+            "velocity": 90,
+            "channel": 0
+          },
+          {
+            "startBeat": 55.008333333333333,
+            "durationBeats": 0.920833333333334,
+            "pitch": 72,
+            "velocity": 88,
+            "channel": 0
+          },
+          {
+            "startBeat": 56.008333333333333,
+            "durationBeats": 1.839583333333337,
+            "pitch": 67,
+            "velocity": 96,
+            "channel": 0
+          },
+          {
+            "startBeat": 57.997916666666669,
+            "durationBeats": 0.918749999999996,
+            "pitch": 64,
+            "velocity": 94,
+            "channel": 0
+          },
+          {
+            "startBeat": 59.00416666666667,
+            "durationBeats": 0.918749999999996,
+            "pitch": 67,
+            "velocity": 90,
+            "channel": 0
+          },
+          {
+            "startBeat": 60.0,
+            "durationBeats": 3.681249999999999,
+            "pitch": 74,
+            "velocity": 95,
+            "channel": 0
+          },
+          {
+            "startBeat": 63.99583333333333,
+            "durationBeats": 1.83958333333333,
+            "pitch": 76,
+            "velocity": 91,
+            "channel": 0
+          },
+          {
+            "startBeat": 65.993750000000006,
+            "durationBeats": 0.918749999999989,
+            "pitch": 79,
+            "velocity": 96,
+            "channel": 0
+          },
+          {
+            "startBeat": 67.002083333333331,
+            "durationBeats": 0.918750000000003,
+            "pitch": 76,
+            "velocity": 88,
+            "channel": 0
+          },
+          {
+            "startBeat": 67.995833333333337,
+            "durationBeats": 1.841666666666669,
+            "pitch": 77,
+            "velocity": 89,
+            "channel": 0
+          },
+          {
+            "startBeat": 69.997916666666669,
+            "durationBeats": 0.918750000000003,
+            "pitch": 76,
+            "velocity": 93,
+            "channel": 0
+          },
+          {
+            "startBeat": 71.002083333333331,
+            "durationBeats": 0.920833333333334,
+            "pitch": 72,
+            "velocity": 94,
+            "channel": 0
+          },
+          {
+            "startBeat": 72.002083333333331,
+            "durationBeats": 1.839583333333337,
+            "pitch": 76,
+            "velocity": 95,
+            "channel": 0
+          },
+          {
+            "startBeat": 73.99166666666666,
+            "durationBeats": 0.918750000000003,
+            "pitch": 74,
+            "velocity": 92,
+            "channel": 0
+          },
+          {
+            "startBeat": 74.997916666666669,
+            "durationBeats": 0.918750000000003,
+            "pitch": 72,
+            "velocity": 94,
+            "channel": 0
+          },
+          {
+            "startBeat": 75.997916666666669,
+            "durationBeats": 1.839583333333337,
+            "pitch": 71,
+            "velocity": 98,
+            "channel": 0
+          },
+          {
+            "startBeat": 78.00833333333334,
+            "durationBeats": 1.839583333333323,
+            "pitch": 74,
+            "velocity": 94,
+            "channel": 0
+          },
+          {
+            "startBeat": 80.002083333333331,
+            "durationBeats": 1.839583333333337,
+            "pitch": 72,
+            "velocity": 96,
+            "channel": 0
+          },
+          {
+            "startBeat": 81.99166666666666,
+            "durationBeats": 0.920833333333334,
+            "pitch": 71,
+            "velocity": 93,
+            "channel": 0
+          },
+          {
+            "startBeat": 83.00833333333334,
+            "durationBeats": 0.92083333333332,
+            "pitch": 69,
+            "velocity": 87,
+            "channel": 0
+          },
+          {
+            "startBeat": 83.993750000000006,
+            "durationBeats": 2.760416666666657,
+            "pitch": 72,
+            "velocity": 93,
+            "channel": 0
+          },
+          {
+            "startBeat": 86.993750000000006,
+            "durationBeats": 0.920833333333334,
+            "pitch": 69,
+            "velocity": 97,
+            "channel": 0
+          },
+          {
+            "startBeat": 87.995833333333337,
+            "durationBeats": 1.839583333333323,
+            "pitch": 71,
+            "velocity": 95,
+            "channel": 0
+          },
+          {
+            "startBeat": 90.0,
+            "durationBeats": 1.839583333333337,
+            "pitch": 74,
+            "velocity": 92,
+            "channel": 0
+          },
+          {
+            "startBeat": 92.002083333333331,
+            "durationBeats": 3.681250000000006,
+            "pitch": 69,
+            "velocity": 92,
+            "channel": 0
+          }
+        ]
+      }
+    ],
+    "gainLanes": []
+  }
+}

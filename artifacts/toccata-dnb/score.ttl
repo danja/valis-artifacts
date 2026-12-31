@@ -1,0 +1,272 @@
+# score.ttl
+#
+# "Toccata in D minor — Drum & Bass": the notes, as chords, patterns and a plan of who plays what where.
+# Every pattern here is in 4/4 with sixteen steps to a bar: x is a hit, X an accented hit, . a rest, and | is only there for the eye.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:toccata-dnb-score#> .
+
+:score a val:Score ; val:seed 1 ;
+    val:progression "Dm Bb Gm A" ;                       # a chord a bar, from the start of each section; a play may have its own
+    val:hasChord :Dm , :Bb , :Gm , :A ;
+    val:hasPattern :beat , :lift , :hats , :fill , :walk , :push , :held , :comp , :tune , :hook , :fugue-lead , :subject , :subject-ans , :subject-ans2 , :texture-bed , :hit-stabs , :drum-and-bass-beat , :drum-and-bass-lift , :drum-and-bass-thin , :drum-and-bass-bass , :drum-and-bass-chords ;
+    val:hasFeel :kit-feel , :bass-feel , :keys-feel , :lead-feel , :trumpet-feel , :violin-feel , :flute-feel , :texture-feel , :hits-feel ;
+    val:hasFill :kit-ghosts ;
+    val:hasPlay :p1 , :p2 , :p3 , :p5 , :p6 , :p7 , :p8 , :p9 , :p10 , :p11 , :p12 , :p13 , :p14 , :p15 , :p16 , :p17 , :p18 , :p19 , :p20 , :p21 , :p22 , :p23 , :p24 , :p25 , :p26 , :p27 , :p28 , :p29 , :p30 , :p31 , :p32 , :p33 , :p34 , :p35 , :p36 , :p37 , :p38 , :p39 , :p40 , :p41 , :p42 , :p43 , :p44 , :p45 , :p46 , :p47 , :p48 , :p49 , :p50 , :p51 , :p52 .
+
+# Chords: the root is for the bass, the tones are the voicing, as MIDI keys (60 is middle C).
+:Dm a val:Chord ; val:root 38 ; val:tones "62 65 69" .
+:Bb a val:Chord ; val:root 34 ; val:tones "58 62 65" .
+:Gm a val:Chord ; val:root 31 ; val:tones "55 58 62" .
+:A  a val:Chord ; val:root 33 ; val:tones "57 61 64" .
+
+# The kit: 36 kick, 38 snare, 42 closed hat, 46 open hat, 41 to 50 toms, 49 crash.
+:beat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|....|x.x.|...." ; val:velocity 100 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 90 ] ,
+    [ val:key 42 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 60 ] .
+:lift a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X..x|....|x.x.|..x." ; val:velocity 104 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..x" ; val:velocity 96 ] ,
+    [ val:key 42 ; val:steps "xxx.|xxx.|xxx.|xxx." ; val:velocity 62 ] ,
+    [ val:key 46 ; val:steps "...x|...x|...x|...x" ; val:velocity 64 ] .
+:hats a val:Pattern ; val:hasLane
+    [ val:key 42 ; val:steps "x...|x...|x...|x.x." ; val:velocity 56 ] .
+:fill a val:Pattern ; val:hasLane
+    [ val:key 45 ; val:steps "....|....|..xx|...." ; val:velocity 92 ] ,
+    [ val:key 41 ; val:steps "....|....|....|x.xx" ; val:velocity 100 ] .
+
+# The bass
+:walk a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x...|....|x...|...." ; val:length 6 ; val:velocity 96 ] ,
+    [ val:voice "root" ; val:steps "....|....|....|..x." ; val:length 2 ; val:octave 1 ; val:velocity 80 ] .
+:push a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x..x|..x.|x..x|..x." ; val:length 2 ; val:velocity 100 ] .
+
+# Chords, held and played
+:held a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|....|....|...." ; val:length 16 ; val:gate 0.96 ; val:velocity 72 ] .
+:comp a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|..x.|....|x..." ; val:length 3 ; val:velocity 78 ] .
+
+# Tunes: four bars, a lane for each key. A chromatic, running toccata figure over D minor.
+:tune a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 86 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 85 ; val:steps "....|x...|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 84 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 83 ; val:steps "....|....|....|x...|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 82 ; val:steps "....|....|....|....|x...|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 81 ; val:steps "....|....|....|....|....|x...|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 80 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 79 ; val:steps "....|....|....|....|....|....|....|x...|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 78 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 77 ; val:steps "....|....|....|....|....|....|....|....|....|x...|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 76 ; val:steps "....|....|....|....|....|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 75 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|x...|....|...." ; val:length 2 ] ,
+    [ val:key 73 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 2 ] ,
+    [ val:key 72 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|x..." ; val:length 4 ] .
+:hook a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 86 ; val:steps "X...|....|....|....|x...|....|....|....|X...|....|....|....|x...|....|....|...." ; val:length 4 ] ,
+    [ val:key 84 ; val:steps "....|x...|....|....|....|x...|....|....|....|x...|....|....|....|x...|....|...." ; val:length 3 ] ,
+    [ val:key 83 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 3 ] ,
+    [ val:key 82 ; val:steps "x...|....|....|x...|....|....|....|x...|....|....|....|x...|....|....|....|...." ; val:length 3 ] ,
+    [ val:key 81 ; val:steps "....|....|....|....|x...|....|....|....|x...|....|....|....|x...|....|....|...." ; val:length 4 ] ,
+    [ val:key 79 ; val:steps "x...|....|....|....|....|....|x...|....|....|....|....|....|....|....|x...|...." ; val:length 4 ] ,
+    [ val:key 77 ; val:steps "....|....|....|....|x...|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 6 ] .
+
+# The fugue lead: a chromatic harp figure, six hits to a bar, for all four bars of the pattern.
+:fugue-lead a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 86 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 85 ; val:steps "..x.|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 84 ; val:steps "....|x...|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 83 ; val:steps "....|..x.|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 82 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 81 ; val:steps "....|....|....|x...|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 80 ; val:steps "....|....|....|....|x...|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 79 ; val:steps "....|....|....|....|..x.|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 78 ; val:steps "....|....|....|....|....|x...|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 77 ; val:steps "....|....|....|....|....|..x.|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 76 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 75 ; val:steps "....|....|....|....|....|....|....|x...|....|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 73 ; val:steps "....|....|....|....|....|....|....|....|..x.|....|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 72 ; val:steps "....|....|....|....|....|....|....|....|....|x...|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 71 ; val:steps "....|....|....|....|....|....|....|....|....|..x.|....|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 70 ; val:steps "....|....|....|....|....|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 2 ],
+    [ val:key 69 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 2 ],
+    [ val:key 68 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|x...|....|....|...." ; val:length 2 ],
+    [ val:key 67 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|..x.|....|....|...." ; val:length 2 ],
+    [ val:key 66 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|x...|....|...." ; val:length 2 ],
+    [ val:key 65 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|..x.|....|...." ; val:length 2 ],
+    [ val:key 64 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 2 ],
+    [ val:key 63 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|x..." ; val:length 2 ] .
+
+# The fugue subject: a running figure in D minor, four bars, 19 notes, mostly in steps.
+# The answer is the same figure a fifth up (in A), the second answer a fifth down (in G).
+:subject a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 74 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 73 ; val:steps "....|x...|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 72 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 71 ; val:steps "....|....|....|x...|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 69 ; val:steps "....|....|....|....|x...|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 67 ; val:steps "....|....|....|....|....|x...|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 69 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 71 ; val:steps "....|....|....|....|....|....|....|x...|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 72 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 73 ; val:steps "....|....|....|....|....|....|....|....|....|x...|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 76 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 77 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|x...|....|....|...." ; val:length 2 ] ,
+    [ val:key 76 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|x...|....|...." ; val:length 2 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 4 ] ,
+    [ val:key 72 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|x..." ; val:length 4 ] .
+:subject-ans a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 79 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 78 ; val:steps "....|x...|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 77 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 76 ; val:steps "....|....|....|x...|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|x...|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 72 ; val:steps "....|....|....|....|....|x...|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 76 ; val:steps "....|....|....|....|....|....|....|x...|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 77 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 78 ; val:steps "....|....|....|....|....|....|....|....|....|x...|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 79 ; val:steps "....|....|....|....|....|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 81 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 82 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|x...|....|....|...." ; val:length 2 ] ,
+    [ val:key 81 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|x...|....|...." ; val:length 2 ] ,
+    [ val:key 79 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 4 ] ,
+    [ val:key 77 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|x..." ; val:length 4 ] .
+:subject-ans2 a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 67 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 66 ; val:steps "....|x...|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 65 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 64 ; val:steps "....|....|....|x...|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|x...|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 60 ; val:steps "....|....|....|....|....|x...|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 64 ; val:steps "....|....|....|....|....|....|....|x...|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 65 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 66 ; val:steps "....|....|....|....|....|....|....|....|....|x...|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 67 ; val:steps "....|....|....|....|....|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 69 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 71 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|x...|....|....|...." ; val:length 2 ] ,
+    [ val:key 69 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|x...|....|...." ; val:length 2 ] ,
+    [ val:key 67 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 4 ] ,
+    [ val:key 65 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|x..." ; val:length 4 ] .
+
+# Recorded sounds: a held texture bed and short hits.
+:texture-bed a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] ,
+    [ val:key 61 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] ,
+    [ val:key 62 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] .
+:hit-stabs a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 61 ; val:steps "....|....|....|....|x...|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|....|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 2 ] .
+
+# How loosely each part is played
+:kit-feel  a val:Feel ; val:part "kit"  ; val:timing 4 ; val:velocity 5 ; val:swing 0.5 .
+:bass-feel a val:Feel ; val:part "bass" ; val:timing 5 ; val:velocity 4 .
+:keys-feel a val:Feel ; val:part "keys" ; val:timing 7 ; val:velocity 6 .
+:lead-feel a val:Feel ; val:part "lead" ; val:timing 8 ; val:velocity 6 .
+:trumpet-feel a val:Feel ; val:part "trumpets" ; val:timing 5 ; val:velocity 5 .
+:violin-feel a val:Feel ; val:part "violins" ; val:timing 5 ; val:velocity 5 .
+:flute-feel a val:Feel ; val:part "flute" ; val:timing 6 ; val:velocity 5 .
+:texture-feel a val:Feel ; val:part "texture" ; val:timing 4 ; val:velocity 3 .
+:hits-feel a val:Feel ; val:part "hits" ; val:timing 4 ; val:velocity 4 .
+
+# Quiet hits between those of the kit's patterns, in every second bar of a section, so that it is not one bar over and over. val:amount is the share of the free
+# steps that are filled. Without val:section a fill is for the whole song. With val:vary true no two in a row are the same.
+:kit-ghosts a val:Fill ; val:part "kit" ; val:section "fugue" ; val:every 2 ; val:amount 0.25 ; val:vary true .
+
+# The plan: which part plays which pattern in which section. This is the arrangement.
+:p1  a val:Play ; val:section "intro"    ; val:part "keys" ; val:pattern :comp .
+:p2  a val:Play ; val:section "intro"    ; val:part "pad"  ; val:pattern :held .
+:p3  a val:Play ; val:section "intro"    ; val:part "kit"  ; val:pattern :drum-and-bass-thin ; val:fromBar 5 .
+
+
+:p5  a val:Play ; val:section "toccata"  ; val:part "kit"  ; val:pattern :drum-and-bass-beat .
+:p6  a val:Play ; val:section "toccata"  ; val:part "bass" ; val:pattern :drum-and-bass-bass .
+:p7  a val:Play ; val:section "toccata"  ; val:part "keys" ; val:pattern :comp .
+:p8  a val:Play ; val:section "toccata"  ; val:part "lead" ; val:pattern :tune ; val:fromBar 9 .
+:p9  a val:Play ; val:section "toccata"  ; val:part "pad"  ; val:pattern :drum-and-bass-chords ; val:fromBar 17 .
+:p10 a val:Play ; val:section "toccata"  ; val:part "kit"  ; val:pattern :fill ; val:fromBar 24 .
+:p11 a val:Play ; val:section "toccata"  ; val:part "texture" ; val:pattern :texture-bed .
+:p12 a val:Play ; val:section "toccata"  ; val:part "trumpets" ; val:pattern :subject ; val:fromBar 17 .
+:p13 a val:Play ; val:section "toccata"  ; val:part "hits" ; val:pattern :hit-stabs ; val:fromBar 17 .
+
+# Fugue: the subject alone by the violins (bars 1-4), answered a fifth up by the trumpets (bars 5-8),
+# answered a fifth down by the flute (bars 9-12), then all three together (bars 13-16).
+:p14 a val:Play ; val:section "fugue"    ; val:part "kit"  ; val:pattern :drum-and-bass-lift .
+:p15 a val:Play ; val:section "fugue"    ; val:part "bass" ; val:pattern :push .
+:p16 a val:Play ; val:section "fugue"    ; val:part "pad"  ; val:pattern :drum-and-bass-chords .
+:p17 a val:Play ; val:section "fugue"    ; val:part "keys" ; val:pattern :comp .
+:p18 a val:Play ; val:section "fugue"    ; val:part "violins" ; val:pattern :subject .
+:p19 a val:Play ; val:section "fugue"    ; val:part "trumpets" ; val:pattern :subject-ans ; val:fromBar 5 .
+:p20 a val:Play ; val:section "fugue"    ; val:part "flute" ; val:pattern :subject-ans2 ; val:fromBar 9 .
+:p21 a val:Play ; val:section "fugue"    ; val:part "lead" ; val:pattern :fugue-lead .
+:p22 a val:Play ; val:section "fugue"    ; val:part "kit"  ; val:pattern :fill ; val:fromBar 16 .
+:p23 a val:Play ; val:section "fugue"    ; val:part "texture" ; val:pattern :texture-bed .
+:p24 a val:Play ; val:section "fugue"    ; val:part "hits" ; val:pattern :hit-stabs ; val:fromBar 13 .
+
+:p25 a val:Play ; val:section "toccata-2" ; val:part "kit"  ; val:pattern :drum-and-bass-beat .
+:p26 a val:Play ; val:section "toccata-2" ; val:part "bass" ; val:pattern :drum-and-bass-bass .
+:p27 a val:Play ; val:section "toccata-2" ; val:part "keys" ; val:pattern :comp .
+:p28 a val:Play ; val:section "toccata-2" ; val:part "lead" ; val:pattern :tune ; val:fromBar 5 .
+:p29 a val:Play ; val:section "toccata-2" ; val:part "texture" ; val:pattern :texture-bed .
+:p30 a val:Play ; val:section "toccata-2" ; val:part "trumpets" ; val:pattern :subject-ans ; val:fromBar 9 .
+
+:p31 a val:Play ; val:section "fugue-2"  ; val:part "kit"  ; val:pattern :drum-and-bass-lift .
+:p32 a val:Play ; val:section "fugue-2"  ; val:part "bass" ; val:pattern :push .
+:p33 a val:Play ; val:section "fugue-2"  ; val:part "pad"  ; val:pattern :drum-and-bass-chords .
+:p34 a val:Play ; val:section "fugue-2"  ; val:part "violins" ; val:pattern :subject .
+:p35 a val:Play ; val:section "fugue-2"  ; val:part "trumpets" ; val:pattern :subject-ans ; val:fromBar 5 .
+:p36 a val:Play ; val:section "fugue-2"  ; val:part "flute" ; val:pattern :subject-ans2 ; val:fromBar 9 .
+:p37 a val:Play ; val:section "fugue-2"  ; val:part "lead" ; val:pattern :hook ; val:fromBar 13 .
+:p38 a val:Play ; val:section "fugue-2"  ; val:part "keys" ; val:pattern :comp ; val:fromBar 9 .
+:p39 a val:Play ; val:section "fugue-2"  ; val:part "texture" ; val:pattern :texture-bed .
+:p40 a val:Play ; val:section "fugue-2"  ; val:part "hits" ; val:pattern :hit-stabs ; val:fromBar 13 .
+
+:p41 a val:Play ; val:section "climax"   ; val:part "kit"  ; val:pattern :drum-and-bass-lift .
+:p42 a val:Play ; val:section "climax"   ; val:part "bass" ; val:pattern :push .
+:p43 a val:Play ; val:section "climax"   ; val:part "pad"  ; val:pattern :drum-and-bass-chords .
+:p44 a val:Play ; val:section "climax"   ; val:part "keys" ; val:pattern :comp .
+:p45 a val:Play ; val:section "climax"   ; val:part "violins" ; val:pattern :subject .
+:p46 a val:Play ; val:section "climax"   ; val:part "trumpets" ; val:pattern :subject-ans ; val:fromBar 5 .
+:p47 a val:Play ; val:section "climax"   ; val:part "flute" ; val:pattern :subject-ans2 ; val:fromBar 9 .
+:p48 a val:Play ; val:section "climax"   ; val:part "lead" ; val:pattern :hook ; val:fromBar 13 .
+:p49 a val:Play ; val:section "climax"   ; val:part "hits" ; val:pattern :hit-stabs .
+:p50 a val:Play ; val:section "climax"   ; val:part "texture" ; val:pattern :texture-bed ; val:toBar 12 .
+
+:p51 a val:Play ; val:section "outro"    ; val:part "lead" ; val:pattern :tune ; val:fromBar 1 .
+:p52 a val:Play ; val:section "outro"    ; val:part "keys" ; val:pattern :comp ; val:fromBar 1 .
+
+# style drum-and-bass: 165 to 178 BPM; kit drum-machine; bass sh101; chords quadra-strings; swing 0.5
+# A broken kick, snares on 2 and 4 and a bass at half the speed. Lift is the first bar of the Amen break. Add a val:Fill for ghost notes.
+# Two-step as Native Instruments, "drum patterns", gives it; lift from Ethan Hein's transcription of "Amen, Brother".
+#
+# Add this file to the end of a score.ttl: it uses the prefixes and the :score there. thin comes before the beat or after it.
+:score val:hasPattern :drum-and-bass-beat , :drum-and-bass-lift , :drum-and-bass-thin , :drum-and-bass-bass , :drum-and-bass-chords .
+
+# Drums: 36 kick, 38 snare, 42 closed hat, 51 ride.
+:drum-and-bass-beat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|....|..x.|...." ; val:velocity 106 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 98 ] ,
+    [ val:key 42 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 60 ] ,
+    [ val:key 42 ; val:steps "....|...x|.x..|...." ; val:velocity 44 ] .
+:drum-and-bass-lift a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X.x.|....|..xx|...." ; val:velocity 106 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 98 ] ,
+    [ val:key 38 ; val:steps "....|...x|.x..|...x" ; val:velocity 60 ] ,
+    [ val:key 51 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 66 ] .
+:drum-and-bass-thin a val:Pattern ; val:hasLane
+    [ val:key 42 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 50 ] ,
+    [ val:key 38 ; val:steps "....|....|....|x..." ; val:velocity 76 ] .
+# Bass and chords, from the chord of the bar.
+:drum-and-bass-bass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x...|....|..x.|...." ; val:length 9 ; val:velocity 98 ] ,
+    [ val:voice "root" ; val:steps "....|...x|....|...." ; val:length 2 ; val:octave 1 ; val:velocity 80 ] .
+:drum-and-bass-chords a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|....|....|...." ; val:length 16 ; val:gate 0.96 ; val:velocity 68 ] .

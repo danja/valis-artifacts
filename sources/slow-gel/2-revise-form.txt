@@ -1,0 +1,14 @@
+/song-revise artifacts/slow-gel/song.ttl This is a sketch of 90 seconds with only 8 bars of dance music. Make it the whole track, in one go: rewrite song.ttl and score.ttl with write, keeping the sounds and the chords.
+Form, at tempo 138: drift 16 bars, fog 16, stir 16, pulse 16, gel 16, break 8, drop 24, outro 8. Section levels: drift 0, fog 0, stir 0, pulse 0.5, gel 1, break -1, drop 2, outro 0.
+The gelling is the idea of the song: the strange recordings are heard first as loose sounds, far apart, and become the rhythm.
+- drift: only texture and drone. texture key 62 (the voices) alone for 8 bars, then 60 (the rumble) too. One hit every 4 bars.
+- fog: add texture key 64 (crickets) and the pad from bar 9. Hits a little more often, still off the beat.
+- stir: the hits fall into a pattern on the grid. A quiet closed hat from bar 9. Thin bass, one note a bar.
+- pulse: a kick once a bar, then on every beat from bar 9. The hits are now the backbeat. The lead tune from bar 9.
+- gel: kick on every beat, clap (909 key 39) on 2 and 4, offbeat open hat, driving bass. Synth stabs from bar 9.
+- break: no kick and no bass. Voices, pad and lead. The riser plays its one long note in bars 5 to 8.
+- drop: the hardest part. Kick on every beat, clap, open hat on every offbeat, sixteenth closed hats, a rolling bass on the three sixteenths after each kick (.xxx|.xxx|.xxx|.xxx), offbeat synth stabs, the hits as a busy syncopated rhythm, and a new part clang (circuits/metal-clang.ttl, key 40, level -24) from bar 9. No pad, no keys, no drone. A fill in bars 8, 16 and 24. impact and a new part sub (circuits/sub-drop.ttl, key 36, level -22) on the first beat only.
+- outro: kick on every beat for 4 bars, then only texture, drone and hits as in drift.
+Use at least two versions of the drop's drum and hits patterns, so that bars 9 to 16 and 17 to 24 are not the same as bars 1 to 8.
+Bass: circuits/moog-source.ttl in place of dub-bass, roots between 28 and 40, level -19. Remove the keys part. Kit level -16, kit swing 0.5 with timing 1. hits level -22, texture level -22, synth level -22.
+In the tune, key 71 is wrong in D minor: use 70. In texture.ttl set loopEnd to 28 for key 60, 24 for key 62 and 28 for key 64, with fade=2.

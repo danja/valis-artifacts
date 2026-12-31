@@ -1,0 +1,285 @@
+# score.ttl
+#
+# "The Dial": the notes, as chords, patterns and a plan of who plays what where. Every pattern here is in 4/4 with sixteen steps to a bar:
+# x is a hit, X an accented hit, . a rest, and | is only there for the eye.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:the-dial-score#> .
+
+:score a val:Score ; val:seed 1 ;
+    val:progression "Dm Bb F C" ;                       # a chord a bar, from the start of each section; a play may have its own
+    val:hasChord :Dm , :Bb , :F , :C ;
+    val:hasPattern :tune , :tuneB , :static-held , :hit-pattern , :whistle-hit , :dial-hit , :voice-hit ;
+    val:hasFeel :kit-feel , :bass-feel , :keys-feel , :lead-feel ;
+    val:hasFill :kit-ghosts , :perc-ghosts ;
+    val:hasPlay :p1 , :p2 , :p4 , :p5 , :p6 , :p7 , :p8 , :p9 , :p10 , :p11 , :p12 , :p13 , :p14 , :p15 , :p16 , :p17 , :p18 , :p19 , :p20 , :p21 , :p22 , :p23 , :p24 , :p25 , :p26 , :p27 , :p28 , :p29 , :p30 , :p31 , :p32 , :p33 , :p34 , :p35 , :p36 , :p37 , :p38 , :p39 , :p40 , :p41 , :p42 , :p43 , :p44 , :p45 , :p46 , :p47 , :p48 , :p49 , :p50 , :p51 , :p52 , :p53 , :p54 , :p55 , :p56 , :p57 , :p58 , :p59 , :p60 , :p61 , :p62 , :p63 , :p64 , :p65 , :p66 , :p67 , :p68 , :p69 , :p70 , :p71 , :p72 , :p73 , :p74 , :p75 , :p76 , :p77 , :p78 , :p79 , :p80 , :p81 , :p82 , :p83 .
+
+# Chords: the root is for the bass, the tones are the voicing, as MIDI keys (60 is middle C).
+:Dm a val:Chord ; val:root 26 ; val:tones "62 65 69" .
+:Bb a val:Chord ; val:root 34 ; val:tones "58 62 65" .
+:F  a val:Chord ; val:root 29 ; val:tones "57 60 65" .
+:C  a val:Chord ; val:root 36 ; val:tones "55 60 64" .
+
+# The tune: four bars, mostly steps in D minor.
+:tune a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 74 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 72 ; val:steps "....|..x.|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 69 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 70 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 72 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|....|..x.|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 77 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|..x.|....|...." ; val:length 6 ] .
+# The same tune, one octave down for the flute and clarinet.
+:tuneB a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 62 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 60 ; val:steps "....|..x.|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 57 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 58 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 60 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|....|....|....|....|....|..x.|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 65 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|x...|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|..x.|....|...." ; val:length 6 ] .
+
+# Recorded sounds: textures held for four bars, hits struck on the bar.
+:static-held a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ] .
+:hit-pattern a val:Pattern ; val:hasLane
+    [ val:key 60 ; val:steps "x...|....|....|...." ; val:velocity 90 ] .
+:whistle-hit a val:Pattern ; val:hasLane
+    [ val:key 61 ; val:steps "....|....|....|x..." ; val:velocity 80 ] .
+:dial-hit a val:Pattern ; val:hasLane
+    [ val:key 63 ; val:steps "....|x...|....|...." ; val:velocity 85 ] .
+:voice-hit a val:Pattern ; val:hasLane
+    [ val:key 64 ; val:steps "....|....|x...|...." ; val:velocity 85 ] .
+
+# How loosely each part is played
+:kit-feel  a val:Feel ; val:part "kit-dub"  ; val:timing 4 ; val:velocity 5 ; val:swing 0.54 .
+:bass-feel a val:Feel ; val:part "bass-dub" ; val:timing 5 ; val:velocity 4 .
+:keys-feel a val:Feel ; val:part "organ"    ; val:timing 7 ; val:velocity 6 .
+:lead-feel a val:Feel ; val:part "harp"     ; val:timing 8 ; val:velocity 6 .
+
+# Ghost notes and turnarounds: quiet hits between those of the kit's patterns, varying so no two are the same.
+:kit-ghosts    a val:Fill ; val:part "kit-dub" ; val:section "dub"         ; val:every 2 ; val:amount 0.25 ; val:vary true .
+:perc-ghosts   a val:Fill ; val:part "perc"    ; val:section "latin"       ; val:every 2 ; val:amount 0.25 ; val:vary true .
+# kit-808 is too dense for a fill (the electro hats leave one free step a bar); its variation comes from the lift at bar 9 instead.
+# kit-909 is too dense for a fill (the techno hats leave one free step a bar); its variation comes from the lift at bar 9 instead.
+
+# The plan: which part plays which pattern in which section. This is the arrangement.
+:p1  a val:Play ; val:section "intro"       ; val:part "harp"     ; val:pattern :tune .
+:p2  a val:Play ; val:section "intro"       ; val:part "static"   ; val:pattern :static-held .
+# (no hits in intro: harp and static only)
+
+:p4  a val:Play ; val:section "dub-thin"    ; val:part "kit-dub" ; val:pattern :dub-thin .
+:p5  a val:Play ; val:section "dub-thin"    ; val:part "static"  ; val:pattern :static-held .
+
+:p6  a val:Play ; val:section "dub"         ; val:part "kit-dub" ; val:pattern :dub-beat .
+:p7  a val:Play ; val:section "dub"         ; val:part "kit-dub" ; val:pattern :dub-lift ; val:fromBar 9 .
+:p8  a val:Play ; val:section "dub"         ; val:part "bass-dub" ; val:pattern :dub-bass .
+:p9  a val:Play ; val:section "dub"         ; val:part "organ"   ; val:pattern :dub-chords .
+:p10 a val:Play ; val:section "dub"         ; val:part "organ"   ; val:pattern :tune ; val:fromBar 5 .
+:p11 a val:Play ; val:section "dub"         ; val:part "static"  ; val:pattern :static-held .
+
+:p12 a val:Play ; val:section "gap-1"       ; val:part "static"  ; val:pattern :static-held .
+:p13 a val:Play ; val:section "gap-1"       ; val:part "kit-dub" ; val:pattern :dub-thin .
+:p14 a val:Play ; val:section "gap-1"       ; val:part "hits"    ; val:pattern :hit-pattern .
+:p15 a val:Play ; val:section "gap-1"       ; val:part "hits"    ; val:pattern :whistle-hit .
+:p16 a val:Play ; val:section "gap-1"       ; val:part "hits"    ; val:pattern :dial-hit .
+:p17 a val:Play ; val:section "gap-1"       ; val:part "hits"    ; val:pattern :voice-hit .
+
+:p18 a val:Play ; val:section "latin-thin"  ; val:part "perc"    ; val:pattern :latin-thin .
+:p19 a val:Play ; val:section "latin-thin"  ; val:part "static"  ; val:pattern :static-held .
+
+:p20 a val:Play ; val:section "latin"       ; val:part "perc"    ; val:pattern :latin-beat .
+:p21 a val:Play ; val:section "latin"       ; val:part "perc"    ; val:pattern :latin-lift ; val:fromBar 9 .
+:p22 a val:Play ; val:section "latin"       ; val:part "bass-lat" ; val:pattern :latin-bass .
+:p23 a val:Play ; val:section "latin"       ; val:part "guitar"  ; val:pattern :latin-chords .
+:p24 a val:Play ; val:section "latin"       ; val:part "bells"   ; val:pattern :tune .
+:p25 a val:Play ; val:section "latin"       ; val:part "static"  ; val:pattern :static-held .
+
+:p26 a val:Play ; val:section "gap-2"       ; val:part "static"  ; val:pattern :static-held .
+:p27 a val:Play ; val:section "gap-2"       ; val:part "perc"    ; val:pattern :latin-thin .
+:p28 a val:Play ; val:section "gap-2"       ; val:part "hits"    ; val:pattern :hit-pattern .
+:p29 a val:Play ; val:section "gap-2"       ; val:part "hits"    ; val:pattern :whistle-hit .
+:p30 a val:Play ; val:section "gap-2"       ; val:part "hits"    ; val:pattern :dial-hit .
+:p31 a val:Play ; val:section "gap-2"       ; val:part "hits"    ; val:pattern :voice-hit .
+
+:p32 a val:Play ; val:section "electro-thin" ; val:part "kit-808" ; val:pattern :electro-thin .
+:p33 a val:Play ; val:section "electro-thin" ; val:part "static"  ; val:pattern :static-held .
+
+:p34 a val:Play ; val:section "electro"     ; val:part "kit-808" ; val:pattern :electro-beat .
+:p35 a val:Play ; val:section "electro"     ; val:part "kit-808" ; val:pattern :electro-lift ; val:fromBar 9 .
+:p36 a val:Play ; val:section "electro"     ; val:part "bass-808" ; val:pattern :electro-bass .
+:p37 a val:Play ; val:section "electro"     ; val:part "poly"    ; val:pattern :electro-chords .
+:p38 a val:Play ; val:section "electro"     ; val:part "flute"   ; val:pattern :tuneB .
+:p39 a val:Play ; val:section "electro"     ; val:part "static"  ; val:pattern :static-held .
+
+:p40 a val:Play ; val:section "gap-3"       ; val:part "static"  ; val:pattern :static-held .
+:p41 a val:Play ; val:section "gap-3"       ; val:part "kit-808" ; val:pattern :electro-thin .
+:p42 a val:Play ; val:section "gap-3"       ; val:part "hits"    ; val:pattern :hit-pattern .
+:p43 a val:Play ; val:section "gap-3"       ; val:part "hits"    ; val:pattern :whistle-hit .
+:p44 a val:Play ; val:section "gap-3"       ; val:part "hits"    ; val:pattern :dial-hit .
+:p45 a val:Play ; val:section "gap-3"       ; val:part "hits"    ; val:pattern :voice-hit .
+
+:p46 a val:Play ; val:section "techno-thin" ; val:part "kit-909" ; val:pattern :techno-thin .
+:p47 a val:Play ; val:section "techno-thin" ; val:part "static"  ; val:pattern :static-held .
+
+:p48 a val:Play ; val:section "techno"      ; val:part "kit-909" ; val:pattern :techno-beat .
+:p49 a val:Play ; val:section "techno"      ; val:part "kit-909" ; val:pattern :techno-lift ; val:fromBar 9 .
+:p50 a val:Play ; val:section "techno"      ; val:part "bass-808" ; val:pattern :techno-bass .
+:p51 a val:Play ; val:section "techno"      ; val:part "poly"    ; val:pattern :techno-chords .
+:p52 a val:Play ; val:section "techno"      ; val:part "clarinet" ; val:pattern :tuneB .
+:p53 a val:Play ; val:section "techno"      ; val:part "static"  ; val:pattern :static-held .
+
+:p54 a val:Play ; val:section "gap-4"       ; val:part "static"  ; val:pattern :static-held .
+:p55 a val:Play ; val:section "gap-4"       ; val:part "kit-909" ; val:pattern :techno-thin .
+:p56 a val:Play ; val:section "gap-4"       ; val:part "hits"    ; val:pattern :hit-pattern .
+:p57 a val:Play ; val:section "gap-4"       ; val:part "hits"    ; val:pattern :whistle-hit .
+:p58 a val:Play ; val:section "gap-4"       ; val:part "hits"    ; val:pattern :dial-hit .
+:p59 a val:Play ; val:section "gap-4"       ; val:part "hits"    ; val:pattern :voice-hit .
+
+:p60 a val:Play ; val:section "all-stations" ; val:part "kit-dub"  ; val:pattern :dub-beat .
+:p61 a val:Play ; val:section "all-stations" ; val:part "kit-dub"  ; val:pattern :dub-lift ; val:fromBar 9 .
+:p62 a val:Play ; val:section "all-stations" ; val:part "bass-dub" ; val:pattern :dub-bass .
+:p63 a val:Play ; val:section "all-stations" ; val:part "organ"    ; val:pattern :dub-chords .
+:p64 a val:Play ; val:section "all-stations" ; val:part "perc"     ; val:pattern :latin-beat .
+:p65 a val:Play ; val:section "all-stations" ; val:part "perc"     ; val:pattern :latin-lift ; val:fromBar 9 .
+:p66 a val:Play ; val:section "all-stations" ; val:part "bass-lat" ; val:pattern :latin-bass .
+:p67 a val:Play ; val:section "all-stations" ; val:part "guitar"   ; val:pattern :latin-chords .
+:p68 a val:Play ; val:section "all-stations" ; val:part "kit-808"  ; val:pattern :electro-beat .
+:p69 a val:Play ; val:section "all-stations" ; val:part "kit-808"  ; val:pattern :electro-lift ; val:fromBar 9 .
+:p70 a val:Play ; val:section "all-stations" ; val:part "bass-808" ; val:pattern :electro-bass .
+:p71 a val:Play ; val:section "all-stations" ; val:part "poly"     ; val:pattern :electro-chords .
+:p72 a val:Play ; val:section "all-stations" ; val:part "kit-909"  ; val:pattern :techno-beat .
+:p73 a val:Play ; val:section "all-stations" ; val:part "kit-909"  ; val:pattern :techno-lift ; val:fromBar 9 .
+:p74 a val:Play ; val:section "all-stations" ; val:part "bass-808" ; val:pattern :techno-bass ; val:fromBar 9 .
+:p75 a val:Play ; val:section "all-stations" ; val:part "poly"     ; val:pattern :techno-chords ; val:fromBar 9 .
+:p76 a val:Play ; val:section "all-stations" ; val:part "harp"     ; val:pattern :tune .
+:p77 a val:Play ; val:section "all-stations" ; val:part "bells"    ; val:pattern :tune .
+:p78 a val:Play ; val:section "all-stations" ; val:part "flute"    ; val:pattern :tuneB .
+:p79 a val:Play ; val:section "all-stations" ; val:part "clarinet" ; val:pattern :tuneB .
+:p80 a val:Play ; val:section "all-stations" ; val:part "static"   ; val:pattern :static-held .
+:p81 a val:Play ; val:section "all-stations" ; val:part "hits"     ; val:pattern :hit-pattern .
+
+:p82 a val:Play ; val:section "outro"       ; val:part "harp"   ; val:pattern :tune .
+:p83 a val:Play ; val:section "outro"       ; val:part "static" ; val:pattern :static-held .
+# style dub: 130 to 160 BPM, felt at half that; kit drum-machine; bass dub-bass; chords tonewheel-organ; swing 0.54
+# One drop: nothing on beat 1, and kick and snare together on beat 3. Lift is steppers, a kick on every beat. Put a val:Return with dub-delay on the chords and leave the echo room.
+# One drop as in Wikipedia, "One drop rhythm"; the off-beat chords as reggae plays them.
+#
+# Add this file to the end of a score.ttl: it uses the prefixes and the :score there. thin comes before the beat or after it.
+
+:score val:hasPattern :dub-beat , :dub-lift , :dub-thin , :dub-bass , :dub-chords .
+
+# Drums: 36 kick, 38 snare, 42 closed hat, 46 open hat.
+:dub-beat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "....|....|X...|...." ; val:velocity 104 ] ,
+    [ val:key 38 ; val:steps "....|....|X...|...." ; val:velocity 92 ] ,
+    [ val:key 42 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 54 ] ,
+    [ val:key 46 ; val:steps "....|....|....|..x." ; val:velocity 52 ] .
+:dub-lift a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X...|X..." ; val:velocity 98 ] ,
+    [ val:key 38 ; val:steps "....|....|X...|...." ; val:velocity 98 ] ,
+    [ val:key 42 ; val:steps "x.xx|x.x.|x.xx|x.x." ; val:velocity 56 ] ,
+    [ val:key 46 ; val:steps "....|..x.|....|..x." ; val:velocity 56 ] .
+:dub-thin a val:Pattern ; val:hasLane
+    [ val:key 42 ; val:steps "....|x...|....|x..." ; val:velocity 48 ] ,
+    [ val:key 38 ; val:steps "....|....|x...|...." ; val:velocity 70 ] .
+# Bass and chords, from the chord of the bar.
+:dub-bass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "....|x..x|..x.|...." ; val:length 3 ; val:velocity 98 ] ,
+    [ val:voice "low" ; val:steps "....|....|....|x..." ; val:length 3 ; val:octave -1 ; val:velocity 88 ] .
+:dub-chords a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "....|x...|....|x..." ; val:length 2 ; val:velocity 80 ] ,
+    [ val:voice "chord" ; val:steps "....|..x.|....|...." ; val:length 1 ; val:velocity 50 ] .
+# style latin: 80 to 112 BPM; kit latin-perc; bass guitarron; chords nylon-guitar; swing 0.5
+# Son: claves (3-2), congas and maracas, one clave to the bar. In a song faster than 112 BPM write the same steps with val:bars 2 ; val:stepsPerBeat 2, or it runs. The bass leaves beat 1 alone.
+# Son clave and conga tumbao as in Wikipedia, "Clave (rhythm)" and "Tumbao".
+#
+# Add this file to the end of a score.ttl: it uses the prefixes and the :score there. thin comes before the beat or after it.
+
+:score val:hasPattern :latin-beat , :latin-lift , :latin-thin , :latin-bass , :latin-chords .
+
+# Drums: 36 kick, 56 cowbell, 62 conga slap, 63 conga, 64 low conga, 70 maracas, 75 claves.
+:latin-beat a val:Pattern ; val:hasLane
+    [ val:key 75 ; val:steps "x..x|..x.|..x.|x..." ; val:velocity 90 ] ,
+    [ val:key 62 ; val:steps "..x.|....|..x.|...." ; val:velocity 84 ] ,
+    [ val:key 63 ; val:steps "....|..xx|....|..xx" ; val:velocity 84 ] ,
+    [ val:key 64 ; val:steps "...x|....|....|...." ; val:velocity 80 ] ,
+    [ val:key 70 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 54 ] .
+:latin-lift a val:Pattern ; val:hasLane
+    [ val:key 75 ; val:steps "x..x|..x.|..x.|x..." ; val:velocity 94 ] ,
+    [ val:key 62 ; val:steps "..x.|....|..x.|...." ; val:velocity 90 ] ,
+    [ val:key 63 ; val:steps "....|..xx|....|..xx" ; val:velocity 90 ] ,
+    [ val:key 64 ; val:steps "...x|x...|...x|...." ; val:velocity 86 ] ,
+    [ val:key 70 ; val:steps "x.xx|x.xx|x.xx|x.xx" ; val:velocity 56 ] ,
+    [ val:key 56 ; val:steps "x...|x.x.|x...|x.x." ; val:velocity 68 ] ,
+    [ val:key 36 ; val:steps "...x|....|...x|...." ; val:velocity 82 ] .
+:latin-thin a val:Pattern ; val:hasLane
+    [ val:key 75 ; val:steps "x..x|..x.|..x.|x..." ; val:velocity 80 ] ,
+    [ val:key 70 ; val:steps "x...|x...|x...|x..." ; val:velocity 46 ] .
+# Bass and chords, from the chord of the bar.
+:latin-bass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "...x|....|...x|...." ; val:length 3 ; val:velocity 94 ] ,
+    [ val:voice "low" ; val:steps "....|..x.|....|..x." ; val:length 3 ; val:octave -1 ; val:velocity 90 ] .
+:latin-chords a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x.x.|.x.x|.x.x|.x.x" ; val:length 1 ; val:velocity 76 ] .
+# style electro: 108 to 132 BPM; kit 808; bass sh101; chords polysynth; swing 0.5
+# Cold and exact: give the parts no val:Feel, or one with no timing. The snare never leaves beats 2 and 4, and the kick is woven round it.
+# After MusicRadar, "How to program a classic electro drum track" (snare on the backbeat, broken sixteenth hats, an open hat on the last sixteenth, a cowbell for the busy part).
+#
+# Add this file to the end of a score.ttl: it uses the prefixes and the :score there. thin comes before the beat or after it.
+
+:score val:hasPattern :electro-beat , :electro-lift , :electro-thin , :electro-bass , :electro-chords .
+
+# Drums: 36 kick, 38 snare, 39 clap, 42 closed hat, 46 open hat, 56 cowbell.
+:electro-beat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|..x.|..x.|...." ; val:velocity 106 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 96 ] ,
+    [ val:key 42 ; val:steps "xx.x|xxxx|xx.x|xxx." ; val:velocity 56 ] ,
+    [ val:key 46 ; val:steps "....|....|....|...x" ; val:velocity 66 ] .
+:electro-lift a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X..x|..x.|..x.|.x.." ; val:velocity 108 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 98 ] ,
+    [ val:key 39 ; val:steps "....|....|....|X..." ; val:velocity 86 ] ,
+    [ val:key 42 ; val:steps "xx.x|xxxx|xx.x|xxx." ; val:velocity 62 ] ,
+    [ val:key 46 ; val:steps "....|....|....|...x" ; val:velocity 70 ] ,
+    [ val:key 56 ; val:steps "x.x.|.x.x|..x.|x..." ; val:velocity 64 ] .
+:electro-thin a val:Pattern ; val:hasLane
+    [ val:key 42 ; val:steps "x..x|x..x|x..x|x.x." ; val:velocity 50 ] ,
+    [ val:key 36 ; val:steps "X...|....|..x.|...." ; val:velocity 92 ] .
+# Bass and chords, from the chord of the bar.
+:electro-bass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x.x.|..x.|x.x.|..x." ; val:length 1 ; val:velocity 96 ] ,
+    [ val:voice "root" ; val:steps "...x|.x..|...x|.x.." ; val:length 1 ; val:octave 1 ; val:velocity 82 ] .
+:electro-chords a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|....|..x.|.x.." ; val:length 2 ; val:velocity 76 ] .
+# style techno: 120 to 145 BPM; kit 909; bass sh101; chords polysynth; swing 0.5
+# A kick on every beat and little else: change comes from what is taken away and from filters, not from new notes.
+# The kick and off-beat hats are as in Ethan Hein's transcribed drum patterns.
+#
+# Add this file to the end of a score.ttl: it uses the prefixes and the :score there. thin comes before the beat or after it.
+
+:score val:hasPattern :techno-beat , :techno-lift , :techno-thin , :techno-bass , :techno-chords .
+
+# Drums: 36 kick, 37 rim, 39 clap, 41 low tom, 42 closed hat, 46 open hat.
+:techno-beat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X...|X..." ; val:velocity 106 ] ,
+    [ val:key 39 ; val:steps "....|X...|....|X..." ; val:velocity 90 ] ,
+    [ val:key 46 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 66 ] ,
+    [ val:key 42 ; val:steps "xx.x|xx.x|xx.x|xx.x" ; val:velocity 44 ] .
+:techno-lift a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X.x.|X..x" ; val:velocity 106 ] ,
+    [ val:key 39 ; val:steps "....|X...|....|X..." ; val:velocity 94 ] ,
+    [ val:key 46 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 72 ] ,
+    [ val:key 42 ; val:steps "xx.x|xx.x|xx.x|xx.x" ; val:velocity 54 ] ,
+    [ val:key 41 ; val:steps "...x|..x.|...x|..x." ; val:velocity 62 ] ,
+    [ val:key 37 ; val:steps "..x.|.x..|..x.|.x.." ; val:velocity 56 ] .
+:techno-thin a val:Pattern ; val:hasLane
+    [ val:key 42 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 52 ] ,
+    [ val:key 37 ; val:steps "....|..x.|....|.x.." ; val:velocity 46 ] .
+# Bass and chords, from the chord of the bar.
+:techno-bass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps ".xxx|.xxx|.xxx|.xxx" ; val:length 1 ; val:velocity 88 ] .
+:techno-chords a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "...x|....|..x.|...." ; val:length 2 ; val:velocity 76 ] .

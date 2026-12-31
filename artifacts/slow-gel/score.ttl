@@ -1,0 +1,233 @@
+# score.ttl
+#
+# "Slow Gel": the notes, as chords, patterns and a plan of who plays what where. Every pattern here is in 4/4 with sixteen steps to a bar:
+# x is a hit, X an accented hit, . a rest, and | is only there for the eye.
+# The strange recordings are heard first loose, far apart, and become the rhythm.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:slow-gel-score#> .
+
+:score a val:Score ; val:seed 1 ;
+    val:progression "Dm Bb F C" ;
+    val:hasChord :Dm , :Bb , :F , :C ;
+    val:hasPattern :droneHeld , :textureVoices , :textureRumble , :textureAll , :held , :thinbass , :drive , :ghost , :fourfloor , :build , :sparkle , :stab , :climb , :impactPat , :scatter1 , :scatter2 , :gather , :lock , :busy1 , :busy2 , :busy3 , :kickOnce , :kickAll , :rollBass , :rollBass2 , :stabOff , :stabOff2 , :clangPat , :clangPat2 , :subPat , :fill ;
+    val:hasFeel :drone-feel , :texture-feel , :pad-feel , :bass-feel , :lead-feel , :kit-feel , :synth-feel , :riser-feel , :impact-feel , :hits-feel , :clang-feel , :sub-feel ;
+    val:hasPlay :p1 , :p2 , :p3 , :p4 , :p6 , :p7 , :p8 , :p9 , :p10 , :p13 , :p14 , :p15 , :p16 , :p17 , :p17b , :p18 , :p19 , :p20 , :p21 , :p22 , :p23 , :p24 , :p25 , :p26 , :p27 , :p28 , :p29 , :p30 , :p31 , :p32 , :p32b , :p33 , :p34 , :p35 , :p36 , :p37 , :p38 , :p38b , :p39 , :p40 , :p41 , :p42 , :p43 , :p44 , :p45 , :p47 , :p48 , :p49 , :p50 , :p51 , :p52 , :p53 , :p54 , :p55 , :p56 , :p57 , :p59 , :p60 , :p61 , :p62 , :p63 , :p64 , :p65 , :p66 , :p67 , :p69 , :p70 , :p71 , :p72 , :p73 .
+
+# Chords: the root is for the bass, the tones are the voicing, as MIDI keys (60 is middle C).
+:Dm a val:Chord ; val:root 38 ; val:tones "62 65 69" .
+:Bb a val:Chord ; val:root 34 ; val:tones "58 62 65" .
+:F  a val:Chord ; val:root 29 ; val:tones "53 57 60" .
+:C  a val:Chord ; val:root 36 ; val:tones "55 60 64" .
+
+# Drones and textures: held, one note per bar in a 4-bar pattern
+:droneHeld a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 62 ] .
+:textureVoices a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 62 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] .
+:textureRumble a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] ,
+    [ val:key 62 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] .
+:textureAll a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] ,
+    [ val:key 62 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] ,
+    [ val:key 64 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 80 ] .
+:held a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|....|....|...." ; val:length 16 ; val:gate 0.96 ; val:velocity 72 ] .
+:stab a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "x...|..x.|x...|..x." ; val:length 3 ; val:velocity 82 ] .
+:stabOff a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "..x.|....|..x.|...." ; val:length 3 ; val:velocity 82 ] .
+:stabOff2 a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "....|..x.|....|..x." ; val:length 3 ; val:velocity 82 ] .
+
+# The bass
+:thinbass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x...|....|....|...." ; val:length 6 ; val:velocity 90 ] .
+:drive a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x..x|..x.|x..x|..x." ; val:length 2 ; val:velocity 100 ] .
+:rollBass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x...|.xxx|.xxx|.xxx" ; val:length 1 ; val:velocity 104 ] .
+:rollBass2 a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x...|.xxx|.xxx|.xxx" ; val:length 1 ; val:velocity 104 ] .
+
+# The kit: 36 kick, 38 snare, 39 clap, 42 closed hat, 46 open hat, 49 crash.
+:ghost a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|....|....|...." ; val:velocity 96 ] ,
+    [ val:key 42 ; val:steps "x...|x...|x...|x..." ; val:velocity 56 ] .
+:kickOnce a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|....|....|...." ; val:velocity 104 ] .
+:kickAll a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X...|X..." ; val:velocity 104 ] .
+:fourfloor a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X...|X..." ; val:velocity 104 ] ,
+    [ val:key 39 ; val:steps "....|X...|....|X..." ; val:velocity 96 ] ,
+    [ val:key 46 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 66 ] ,
+    [ val:key 42 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 56 ] .
+:build a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X...|X..." ; val:velocity 106 ] ,
+    [ val:key 39 ; val:steps "....|X...|....|X..." ; val:velocity 98 ] ,
+    [ val:key 42 ; val:steps "xxxx|xxxx|xxxx|xxxx" ; val:velocity 64 ] ,
+    [ val:key 46 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 66 ] ,
+    [ val:key 49 ; val:steps "X...|....|....|...." ; val:velocity 100 ] .
+:fill a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|X...|X...|XX.." ; val:velocity 106 ] ,
+    [ val:key 39 ; val:steps "....|X...|....|X..." ; val:velocity 100 ] ,
+    [ val:key 42 ; val:steps "xxxx|xxxx|xxxx|xxxx" ; val:velocity 66 ] ,
+    [ val:key 46 ; val:steps "..x.|..x.|..x.|..x." ; val:velocity 68 ] ,
+    [ val:key 49 ; val:steps "X...|....|....|...." ; val:velocity 102 ] .
+
+# Tunes: four bars, a lane for each key.
+:sparkle a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 74 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|..x.|...." ; val:length 4 ] ,
+    [ val:key 72 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 6 ] ,
+    [ val:key 69 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 70 ; val:steps "....|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 6 ] .
+
+# One-offs: riser, impact and recorded hits
+:climb a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 62 ; val:steps "x...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 64 ; val:gate 1 ; val:velocity 90 ] .
+:impactPat a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "X...|....|....|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 2 ; val:velocity 110 ] .
+:subPat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X..............." ; val:length 16 ; val:gate 1 ; val:velocity 110 ] .
+
+# Recorded hits: scattered loose hits that gather and lock into a groove, then grow busy.
+:scatter1 a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "....|....|....|....|....|..x.|....|....|....|....|....|....|....|....|....|...." ; val:velocity 90 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|...x|....|....|...." ; val:velocity 90 ] .
+:scatter2 a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 60 ; val:steps "....|....|...x|....|....|....|....|....|....|.x..|....|....|....|....|....|...." ; val:velocity 90 ] ,
+    [ val:key 61 ; val:steps "....|....|....|....|....|....|..x.|....|....|....|....|....|....|....|....|.x.." ; val:velocity 90 ] ,
+    [ val:key 62 ; val:steps "....|....|....|....|...x|....|....|....|....|....|....|....|....|...x|....|...." ; val:velocity 90 ] .
+:gather a val:Pattern ; val:hasLane
+    [ val:key 60 ; val:steps "....|....|....|...x" ; val:velocity 100 ] ,
+    [ val:key 61 ; val:steps "....|x...|....|...." ; val:velocity 100 ] .
+:lock a val:Pattern ; val:hasLane
+    [ val:key 60 ; val:steps "....|X...|....|X..." ; val:velocity 100 ] ,
+    [ val:key 61 ; val:steps "...x|....|..x.|...." ; val:velocity 100 ] ,
+    [ val:key 62 ; val:steps "....|....|....|..x." ; val:velocity 100 ] .
+:busy1 a val:Pattern ; val:hasLane
+    [ val:key 60 ; val:steps "...X|..x.|.X..|x..." ; val:velocity 100 ] ,
+    [ val:key 61 ; val:steps "x..x|....|x..x|..x." ; val:velocity 100 ] ,
+    [ val:key 62 ; val:steps "....|...x|....|...x" ; val:velocity 100 ] .
+:busy2 a val:Pattern ; val:hasLane
+    [ val:key 60 ; val:steps "X..X|..X.|..X.|.X.." ; val:velocity 100 ] ,
+    [ val:key 61 ; val:steps "..x.|x..x|.x..|x.x." ; val:velocity 100 ] ,
+    [ val:key 62 ; val:steps "....|x...|....|x..." ; val:velocity 100 ] .
+:busy3 a val:Pattern ; val:hasLane
+    [ val:key 60 ; val:steps "X..X|..X.|X..X|..X." ; val:velocity 100 ] ,
+    [ val:key 61 ; val:steps ".x..|x..x|.x.x|x..x" ; val:velocity 100 ] ,
+    [ val:key 62 ; val:steps "....|....|...x|...x" ; val:velocity 100 ] .
+:clangPat a val:Pattern ; val:hasLane
+    [ val:key 40 ; val:steps "....|..X.|....|..x." ; val:velocity 96 ] .
+:clangPat2 a val:Pattern ; val:hasLane
+    [ val:key 40 ; val:steps "..X.|....|..X.|...." ; val:velocity 96 ] .
+
+# How loosely each part is played
+:drone-feel   a val:Feel ; val:part "drone"   ; val:timing 3 ; val:velocity 3 .
+:texture-feel a val:Feel ; val:part "texture" ; val:timing 2 ; val:velocity 2 .
+:pad-feel     a val:Feel ; val:part "pad"     ; val:timing 4 ; val:velocity 4 .
+:bass-feel    a val:Feel ; val:part "bass"    ; val:timing 5 ; val:velocity 4 .
+:lead-feel    a val:Feel ; val:part "lead"    ; val:timing 8 ; val:velocity 6 .
+:kit-feel     a val:Feel ; val:part "kit"     ; val:timing 1 ; val:velocity 1 ; val:swing 0.5 .
+:synth-feel   a val:Feel ; val:part "synth"   ; val:timing 4 ; val:velocity 5 .
+:riser-feel   a val:Feel ; val:part "riser"   ; val:timing 2 ; val:velocity 2 .
+:impact-feel  a val:Feel ; val:part "impact"  ; val:timing 1 ; val:velocity 1 .
+:hits-feel    a val:Feel ; val:part "hits"    ; val:timing 4 ; val:velocity 5 .
+:clang-feel   a val:Feel ; val:part "clang"   ; val:timing 4 ; val:velocity 5 .
+:sub-feel     a val:Feel ; val:part "sub"     ; val:timing 1 ; val:velocity 1 .
+
+# The plan: which part plays which pattern in which section. This is the arrangement.
+# drift: only texture and drone. key 62 (the voices) alone for 8 bars, then key 60 (the rumble) too. One hit every 4 bars.
+:p1  a val:Play ; val:section "drift" ; val:part "texture" ; val:pattern :textureVoices ; val:fromBar 1 ; val:toBar 8 .
+:p2  a val:Play ; val:section "drift" ; val:part "texture" ; val:pattern :textureRumble ; val:fromBar 9 ; val:toBar 16 .
+:p3  a val:Play ; val:section "drift" ; val:part "drone" ; val:pattern :droneHeld .
+:p4  a val:Play ; val:section "drift" ; val:part "hits" ; val:pattern :scatter1 .
+
+# fog: add texture key 64 (crickets) and the pad from bar 9. Hits a little more often, still off the beat.
+:p6  a val:Play ; val:section "fog" ; val:part "texture" ; val:pattern :textureAll .
+:p7  a val:Play ; val:section "fog" ; val:part "drone" ; val:pattern :droneHeld .
+:p8  a val:Play ; val:section "fog" ; val:part "pad" ; val:pattern :held ; val:fromBar 9 .
+:p9  a val:Play ; val:section "fog" ; val:part "hits" ; val:pattern :scatter1 ; val:fromBar 1 ; val:toBar 8 .
+:p10 a val:Play ; val:section "fog" ; val:part "hits" ; val:pattern :scatter2 ; val:fromBar 9 ; val:toBar 16 .
+
+# stir: the hits fall into a pattern on the grid. A quiet closed hat from bar 9. Thin bass, one note a bar.
+:p13 a val:Play ; val:section "stir" ; val:part "texture" ; val:pattern :textureAll .
+:p14 a val:Play ; val:section "stir" ; val:part "drone" ; val:pattern :droneHeld .
+:p15 a val:Play ; val:section "stir" ; val:part "pad" ; val:pattern :held .
+:p16 a val:Play ; val:section "stir" ; val:part "bass" ; val:pattern :thinbass .
+:p17 a val:Play ; val:section "stir" ; val:part "hits" ; val:pattern :scatter2 ; val:fromBar 1 ; val:toBar 4 .
+:p17b a val:Play ; val:section "stir" ; val:part "hits" ; val:pattern :gather ; val:fromBar 5 ; val:toBar 16 .
+:p18 a val:Play ; val:section "stir" ; val:part "kit" ; val:pattern :ghost ; val:fromBar 9 .
+
+# pulse: a kick once a bar, then on every beat from bar 9. The hits are now the backbeat. The lead tune from bar 9.
+:p19 a val:Play ; val:section "pulse" ; val:part "texture" ; val:pattern :textureAll .
+:p20 a val:Play ; val:section "pulse" ; val:part "drone" ; val:pattern :droneHeld .
+:p21 a val:Play ; val:section "pulse" ; val:part "pad" ; val:pattern :held .
+:p22 a val:Play ; val:section "pulse" ; val:part "bass" ; val:pattern :thinbass .
+:p23 a val:Play ; val:section "pulse" ; val:part "kit" ; val:pattern :kickOnce ; val:fromBar 1 ; val:toBar 8 .
+:p24 a val:Play ; val:section "pulse" ; val:part "kit" ; val:pattern :kickAll ; val:fromBar 9 ; val:toBar 16 .
+:p25 a val:Play ; val:section "pulse" ; val:part "hits" ; val:pattern :lock .
+:p26 a val:Play ; val:section "pulse" ; val:part "lead" ; val:pattern :sparkle ; val:fromBar 9 .
+
+# gel: kick on every beat, clap (909 key 39) on 2 and 4, offbeat open hat, driving bass. Synth stabs from bar 9.
+:p27 a val:Play ; val:section "gel" ; val:part "texture" ; val:pattern :textureAll .
+:p28 a val:Play ; val:section "gel" ; val:part "drone" ; val:pattern :droneHeld .
+:p29 a val:Play ; val:section "gel" ; val:part "pad" ; val:pattern :held .
+:p30 a val:Play ; val:section "gel" ; val:part "bass" ; val:pattern :drive .
+:p31 a val:Play ; val:section "gel" ; val:part "kit" ; val:pattern :fourfloor .
+:p32 a val:Play ; val:section "gel" ; val:part "hits" ; val:pattern :lock ; val:fromBar 1 ; val:toBar 8 .
+:p32b a val:Play ; val:section "gel" ; val:part "hits" ; val:pattern :busy1 ; val:fromBar 9 ; val:toBar 16 .
+:p33 a val:Play ; val:section "gel" ; val:part "synth" ; val:pattern :stab ; val:fromBar 9 .
+:p34 a val:Play ; val:section "gel" ; val:part "lead" ; val:pattern :sparkle ; val:fromBar 9 .
+
+# break: no kick and no bass. Voices, pad and lead. The riser plays its one long note in bars 5 to 8.
+:p35 a val:Play ; val:section "break" ; val:part "texture" ; val:pattern :textureVoices .
+:p36 a val:Play ; val:section "break" ; val:part "pad" ; val:pattern :held .
+:p37 a val:Play ; val:section "break" ; val:part "lead" ; val:pattern :sparkle .
+:p38 a val:Play ; val:section "break" ; val:part "riser" ; val:pattern :climb ; val:fromBar 5 ; val:toBar 8 .
+:p38b a val:Play ; val:section "break" ; val:part "hits" ; val:pattern :scatter2 ; val:fromBar 1 ; val:toBar 4 .
+
+# drop: kick on every beat, clap, open hat on every offbeat, sixteenth closed hats, a rolling bass on the
+# three sixteenths after each kick, offbeat synth stabs, the hits as a busy syncopated rhythm, and a new part
+# clang (key 40) from bar 9. No pad, no keys, no drone. A fill in bars 8, 16 and 24. impact and sub on the first beat only.
+# bars 1-8: build, stabOff, hitsPat3, clangPat
+:p39  a val:Play ; val:section "drop" ; val:part "kit" ; val:pattern :build ; val:fromBar 1 ; val:toBar 7 .
+:p40  a val:Play ; val:section "drop" ; val:part "bass" ; val:pattern :rollBass ; val:fromBar 1 ; val:toBar 7 .
+:p41  a val:Play ; val:section "drop" ; val:part "synth" ; val:pattern :stabOff ; val:fromBar 1 ; val:toBar 7 .
+:p42  a val:Play ; val:section "drop" ; val:part "hits" ; val:pattern :busy1 ; val:fromBar 1 ; val:toBar 8 .
+:p43  a val:Play ; val:section "drop" ; val:part "kit" ; val:pattern :fill ; val:fromBar 8 ; val:toBar 8 .
+:p44  a val:Play ; val:section "drop" ; val:part "bass" ; val:pattern :rollBass ; val:fromBar 8 ; val:toBar 8 .
+:p45  a val:Play ; val:section "drop" ; val:part "synth" ; val:pattern :stabOff ; val:fromBar 8 ; val:toBar 8 .
+:p47  a val:Play ; val:section "drop" ; val:part "impact" ; val:pattern :impactPat ; val:fromBar 1 ; val:toBar 1 .
+:p48  a val:Play ; val:section "drop" ; val:part "sub" ; val:pattern :subPat ; val:fromBar 1 ; val:toBar 1 .
+:p49  a val:Play ; val:section "drop" ; val:part "texture" ; val:pattern :textureAll .
+
+# bars 9-16: second version of drum and hits patterns
+:p50  a val:Play ; val:section "drop" ; val:part "kit" ; val:pattern :build ; val:fromBar 9 ; val:toBar 15 .
+:p51  a val:Play ; val:section "drop" ; val:part "bass" ; val:pattern :rollBass2 ; val:fromBar 9 ; val:toBar 15 .
+:p52  a val:Play ; val:section "drop" ; val:part "synth" ; val:pattern :stabOff2 ; val:fromBar 9 ; val:toBar 15 .
+:p53  a val:Play ; val:section "drop" ; val:part "hits" ; val:pattern :busy2 ; val:fromBar 9 ; val:toBar 16 .
+:p54  a val:Play ; val:section "drop" ; val:part "clang" ; val:pattern :clangPat ; val:fromBar 9 ; val:toBar 15 .
+:p55  a val:Play ; val:section "drop" ; val:part "kit" ; val:pattern :fill ; val:fromBar 16 ; val:toBar 16 .
+:p56  a val:Play ; val:section "drop" ; val:part "bass" ; val:pattern :rollBass2 ; val:fromBar 16 ; val:toBar 16 .
+:p57  a val:Play ; val:section "drop" ; val:part "synth" ; val:pattern :stabOff2 ; val:fromBar 16 ; val:toBar 16 .
+:p59  a val:Play ; val:section "drop" ; val:part "clang" ; val:pattern :clangPat ; val:fromBar 16 ; val:toBar 16 .
+
+# bars 17-24: third version of drum and hits patterns
+:p60  a val:Play ; val:section "drop" ; val:part "kit" ; val:pattern :build ; val:fromBar 17 ; val:toBar 23 .
+:p61  a val:Play ; val:section "drop" ; val:part "bass" ; val:pattern :rollBass ; val:fromBar 17 ; val:toBar 23 .
+:p62  a val:Play ; val:section "drop" ; val:part "synth" ; val:pattern :stabOff ; val:fromBar 17 ; val:toBar 23 .
+:p63  a val:Play ; val:section "drop" ; val:part "hits" ; val:pattern :busy3 ; val:fromBar 17 ; val:toBar 24 .
+:p64  a val:Play ; val:section "drop" ; val:part "clang" ; val:pattern :clangPat2 ; val:fromBar 17 ; val:toBar 23 .
+:p65  a val:Play ; val:section "drop" ; val:part "kit" ; val:pattern :fill ; val:fromBar 24 ; val:toBar 24 .
+:p66  a val:Play ; val:section "drop" ; val:part "bass" ; val:pattern :rollBass ; val:fromBar 24 ; val:toBar 24 .
+:p67  a val:Play ; val:section "drop" ; val:part "synth" ; val:pattern :stabOff ; val:fromBar 24 ; val:toBar 24 .
+:p69  a val:Play ; val:section "drop" ; val:part "clang" ; val:pattern :clangPat2 ; val:fromBar 24 ; val:toBar 24 .
+
+# outro: kick on every beat for 4 bars, then only texture, drone and hits as in drift.
+:p70 a val:Play ; val:section "outro" ; val:part "kit" ; val:pattern :kickAll ; val:fromBar 1 ; val:toBar 4 .
+:p71 a val:Play ; val:section "outro" ; val:part "texture" ; val:pattern :textureVoices ; val:fromBar 5 ; val:toBar 8 .
+:p72 a val:Play ; val:section "outro" ; val:part "drone" ; val:pattern :droneHeld ; val:fromBar 5 ; val:toBar 8 .
+:p73 a val:Play ; val:section "outro" ; val:part "hits" ; val:pattern :scatter1 ; val:fromBar 5 ; val:toBar 8 .

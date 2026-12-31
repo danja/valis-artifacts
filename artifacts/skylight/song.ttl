@@ -1,0 +1,36 @@
+# song.ttl
+#
+# "Skylight": the layout and the mix as data. The notes are in midi/; scripts/skylight/make.py writes both.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:valis-artifacts:skylight#> .
+
+:song a val:Song ;
+    val:title "Skylight" ;
+    val:tempo 80 ;
+    val:loudness -16 ;
+    val:tailSeconds 6 ;
+    val:fadeSeconds 5 ;
+    val:roomAmount 0.15 ;
+    val:roomDecay 0.5 ;
+    val:roomLowpass 6000 ;
+    val:drive 1.1 ;
+    val:hasSection :rain , :verse , :song , :coda ;
+    val:hasPart :kalimba , :rainfall , :sub , :pad , :lead ;
+    val:hasReturn :kalimbahall , :leadhall .
+
+:rain a val:Section ; val:index 1 ; val:bars 4 ; val:level -2.0 .
+:verse a val:Section ; val:index 2 ; val:bars 8 ; val:level 0.0 .
+:song a val:Section ; val:index 3 ; val:bars 8 ; val:level 1.0 .
+:coda a val:Section ; val:index 4 ; val:bars 4 ; val:level -1.0 .
+
+:kalimba a val:Part ; val:index 1 ; val:circuit "circuits/kalimba.ttl" ; val:level -24 ; val:pan 0.25 ; val:highpass 120 .
+:rainfall a val:Part ; val:index 2 ; val:circuit "circuits/rain.ttl" ; val:level -33 ; val:pan 0.0 ; val:highpass 200 .
+:sub a val:Part ; val:index 3 ; val:circuit "circuits/sub.ttl" ; val:level -25 ; val:pan 0.0 ; val:highpass 0 .
+:pad a val:Part ; val:index 4 ; val:circuit "circuits/pad.ttl" ; val:level -30 ; val:pan -0.15 ; val:highpass 150 .
+:lead a val:Part ; val:index 5 ; val:plugin "genie" ; val:midi "midi/lead.mid" ;
+    val:pluginSettingFile "sound=genie/violin-s7-4.genie" ; val:pluginSetting "voices=1" ;
+    val:level -21 ; val:pan -0.1 ; val:highpass 150 .
+
+:kalimbahall a val:Return ; val:index 1 ; val:source :kalimba ; val:circuit "circuits/reverb-return.ttl" ; val:level -31 ; val:pan -0.35 .
+:leadhall a val:Return ; val:index 2 ; val:source :lead ; val:circuit "circuits/reverb-return.ttl" ; val:level -31 ; val:pan 0.3 .

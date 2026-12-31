@@ -1,6 +1,8 @@
 # Rendered audio is large (stems are about 90 MB each); rebuild with scripts/<track>/track.py
 artifacts/*/wavs/
 artifacts/*/mixes/*.wav
+# Videos are over what GitHub takes in one file; make one with bin/render-video.js in Jiggy
+artifacts/*/mixes/*.mp4
 
 # Reaper bits
 artifacts/*/Media

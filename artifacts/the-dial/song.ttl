@@ -1,0 +1,69 @@
+# song.ttl
+#
+# "The Dial": the layout and the mix. The notes are in score.ttl.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:the-dial#> .
+
+:piece a val:Song ;
+    val:title "The Dial" ;
+    val:score "score.ttl" ;
+    val:tempo 126 ;
+    val:tonality "D minor" ;
+    val:loudness -14 ;
+    val:tailSeconds 6 ;
+    val:hasSection :intro , :dub , :static-dub , :latin , :static-latin , :electro , :static-electro , :techno , :static , :all-stations , :outro ;
+    val:hasPart :harp , :texture , :hits , :dubkit , :dubbass , :bells , :guitar , :eights , :ebass , :nine , :synth , :pad , :keys , :acid , :latin-perc ;
+    val:hasReturn :harp-hall , :dub-echo ;
+    val:hasMove :static-opens , :harp-ring , :static-closes , :pad-opens , :acid-opens ;
+    val:hasPromise :lonely-start , :dub-quiet , :all-stations-full , :thin-end , :gap-thin .
+
+# Sections: numbered from 1 in order. The level is a gain in dB on the whole mix.
+:intro          a val:Section ; val:index 1 ; val:bars 8 ; val:level -3.5 .
+:dub            a val:Section ; val:index 2 ; val:bars 16 ; val:level -2 .
+:static-dub     a val:Section ; val:index 3 ; val:bars 4 ; val:level -4 .
+:latin          a val:Section ; val:index 4 ; val:bars 16 ; val:level -1 .
+:static-latin   a val:Section ; val:index 5 ; val:bars 4 ; val:level -4 .
+:electro        a val:Section ; val:index 6 ; val:bars 16 ; val:level 0 .
+:static-electro a val:Section ; val:index 7 ; val:bars 4 ; val:level -4 .
+:techno         a val:Section ; val:index 8 ; val:bars 16 ; val:level 1 .
+:static         a val:Section ; val:index 9 ; val:bars 8 ; val:level -3 .
+:all-stations   a val:Section ; val:index 10 ; val:bars 20 ; val:level 1.5 .
+:outro          a val:Section ; val:index 11 ; val:bars 12 ; val:level -5 .
+
+# Parts: no part may have the name of a section. The level is the loudness of the part where it plays, in dB.
+:harp    a val:Part ; val:index 1 ; val:circuit "circuits/harp.ttl"         ; val:level -22 ; val:pan -0.1 ; val:highpass 200 .
+:texture a val:Part ; val:index 2 ; val:circuit "circuits/texture.ttl"      ; val:level -26 ; val:pan 0 ; val:highpass 400 .
+:hits    a val:Part ; val:index 3 ; val:circuit "circuits/hits.ttl"         ; val:level -24 ; val:pan 0.2 ; val:highpass 600 .
+:dubkit  a val:Part ; val:index 4 ; val:circuit "circuits/drum-machine.ttl" ; val:level -20 ; val:pan 0 ; val:highpass 35 .
+:dubbass a val:Part ; val:index 5 ; val:circuit "circuits/dub-bass.ttl"     ; val:level -21 ; val:pan 0 ; val:highpass 30 .
+:bells   a val:Part ; val:index 6 ; val:circuit "circuits/dx7-bells.ttl"    ; val:level -22 ; val:pan -0.3 ; val:highpass 300 .
+:guitar  a val:Part ; val:index 7 ; val:circuit "circuits/nylon-guitar.ttl" ; val:level -23 ; val:pan 0.4 ; val:highpass 150 .
+:eights  a val:Part ; val:index 8 ; val:circuit "circuits/808.ttl"          ; val:level -20 ; val:pan 0 ; val:highpass 30 .
+:ebass   a val:Part ; val:index 9 ; val:circuit "circuits/dx7-bass.ttl"     ; val:level -22 ; val:pan 0.1 ; val:highpass 30 .
+:nine    a val:Part ; val:index 10 ; val:circuit "circuits/909.ttl"         ; val:level -20 ; val:pan 0 ; val:highpass 35 .
+:synth   a val:Part ; val:index 11 ; val:circuit "circuits/polysynth.ttl"   ; val:level -24 ; val:pan 0.3 ; val:highpass 150 .
+:pad     a val:Part ; val:index 12 ; val:circuit "circuits/quadra-strings.ttl" ; val:level -29 ; val:pan -0.2 ; val:highpass 180 .
+:keys    a val:Part ; val:index 13 ; val:circuit "circuits/dx7-epiano.ttl"  ; val:level -25 ; val:pan 0.3 ; val:highpass 150 .
+:acid    a val:Part ; val:index 14 ; val:circuit "circuits/sh101.ttl"        ; val:level -24 ; val:pan -0.4 ; val:highpass 120 .
+:latin-perc a val:Part ; val:index 15 ; val:circuit "circuits/latin-perc.ttl"   ; val:level -20 ; val:pan 0 ; val:highpass 35 .
+
+:harp-hall a val:Return ; val:source :harp ; val:circuit "circuits/reverb-return.ttl" ; val:level -32 ; val:pan 0.35 .
+:dub-echo  a val:Return ; val:source :dubbass ; val:circuit "circuits/dub-delay.ttl" ; val:level -28 ; val:pan 0.4 .
+
+# Moves: a knob of a part's circuit that turns while the song plays, from the start of val:section to the end of val:toSection (the same section if
+# not given). val:knob is the lv2:symbol of a val:Param in the circuit, or "fader", the part's own level in dB. It stays where its last move ended.
+:static-opens a val:Move ; val:part "texture" ; val:knob "fader" ; val:section "intro" ; val:toSection "techno" ; val:fromValue -30 ; val:toValue -18 .
+:harp-ring    a val:Move ; val:part "harp" ; val:knob "ring_time" ; val:section "intro" ; val:toSection "outro" ; val:fromValue 1500 ; val:toValue 6000 .
+:static-closes a val:Move ; val:part "texture" ; val:knob "fader" ; val:section "all-stations" ; val:toSection "outro" ; val:fromValue -18 ; val:toValue -30 .
+:pad-opens a val:Move ; val:part "pad" ; val:knob "brightness" ; val:section "techno" ; val:toSection "all-stations" ; val:fromValue 700 ; val:toValue 3500 .
+:acid-opens a val:Move ; val:part "acid" ; val:knob "cutoff" ; val:section "electro" ; val:toSection "all-stations" ; val:fromValue 400 ; val:toValue 2400 .
+
+# Promises: what the song sets out to do, as figures that check_song tests. Each is named in the list at the top. Give val:atLeast, val:atMost or
+# both. val:measure is attacksPerBeat, offBeatPercent, loudnessLufs, barsPlayed or coveredPercent for a part or a part in a section;
+# attacksPerBeat, offBeatPercent, loudnessLufs or partsPlaying for a section; and rangeLu or loudnessLufs, with no part or section, for the song.
+:lonely-start    a val:Promise ; val:part "harp" ; val:section "intro" ; val:measure "attacksPerBeat" ; val:atMost 0.9 .
+:dub-quiet       a val:Promise ; val:section "dub" ; val:than "techno" ; val:measure "loudnessLufs" ; val:atMost -3 .
+:all-stations-full a val:Promise ; val:section "all-stations" ; val:measure "partsPlaying" ; val:atLeast 8 .
+:thin-end        a val:Promise ; val:section "outro" ; val:than "intro" ; val:measure "loudnessLufs" ; val:atMost 2 .
+:gap-thin        a val:Promise ; val:section "static-dub" ; val:measure "partsPlaying" ; val:atMost 2 .
