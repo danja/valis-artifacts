@@ -1,0 +1,106 @@
+# score.ttl
+#
+# "Graveshift Shuffle": the notes, as chords, patterns and a plan of who plays what where. Every pattern here is in 4/4 with sixteen steps to a bar:
+# x is a hit, X an accented hit, . a rest, and | is only there for the eye.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:graveshift-shuffle-score#> .
+
+:score a val:Score ; val:seed 1 ;
+    val:progression "E E A A E E B A" ;
+    val:hasChord :E , :A , :B ;
+    val:hasPattern :rock-beat , :rock-lift , :rock-thin , :rock-bass , :rock-chords , :descend , :stabs , :tune , :hook ;
+    val:hasFeel :kit-feel , :bass-feel , :guitar-feel , :lead-feel ;
+    val:hasFill :kit-ghosts ;
+    val:hasPlay :p1 , :p2 , :p3 , :p4 , :p5 , :p6 , :p7 , :p8 , :p9 , :p10 , :p11 , :p12 , :p13 , :p14 , :p15 , :p16 , :p17 , :p18 , :p19 , :p20 , :p21 , :p22 , :p23 .
+
+# Chords: the root is for the bass, the tones are the voicing, as MIDI keys (60 is middle C).
+:E a val:Chord ; val:root 28 ; val:tones "52 56 59" .
+:A a val:Chord ; val:root 33 ; val:tones "57 61 64" .
+:B a val:Chord ; val:root 35 ; val:tones "59 62 66" .
+
+# Drums: 36 kick, 38 snare, 42 closed hat, 51 ride.
+:rock-beat a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X...|....|X.x.|...." ; val:velocity 100 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 98 ] ,
+    [ val:key 42 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 62 ] .
+:rock-lift a val:Pattern ; val:hasLane
+    [ val:key 36 ; val:steps "X.x.|..x.|X.x.|..x." ; val:velocity 104 ] ,
+    [ val:key 38 ; val:steps "....|X...|....|X..." ; val:velocity 104 ] ,
+    [ val:key 51 ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:velocity 76 ] .
+:rock-thin a val:Pattern ; val:hasLane
+    [ val:key 42 ; val:steps "x...|x...|x...|x..." ; val:velocity 54 ] ,
+    [ val:key 36 ; val:steps "X...|....|x...|...." ; val:velocity 84 ] .
+
+# Bass and chords, from the chord of the bar.
+:rock-bass a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "x.x.|x.x.|x.x.|x.x." ; val:length 2 ; val:velocity 94 ] .
+:rock-chords a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "X...|..x.|x...|..x." ; val:length 4 ; val:velocity 82 ] .
+
+# Descending bass line: the root steps down through the chord, then the octave pops back up.
+:descend a val:Pattern ; val:hasLane
+    [ val:voice "root" ; val:steps "X...|....|....|...." ; val:length 6 ; val:velocity 100 ] ,
+    [ val:voice "root" ; val:steps "....|..x.|....|...." ; val:length 2 ; val:octave 1 ; val:velocity 88 ] ,
+    [ val:voice "root" ; val:steps "....|....|..x.|...." ; val:length 2 ; val:velocity 84 ] ,
+    [ val:voice "root" ; val:steps "....|....|....|..x." ; val:length 2 ; val:velocity 80 ] ,
+    [ val:voice "root" ; val:steps "....|....|....|x..." ; val:length 2 ; val:octave 1 ; val:velocity 88 ] .
+
+# Dramatic chord stabs: two sharp hits per bar, on the chord of the bar.
+:stabs a val:Pattern ; val:hasLane
+    [ val:voice "chord" ; val:steps "X...|....|..X.|...." ; val:length 2 ; val:velocity 92 ] .
+
+# Tunes: four bars, a lane for each key. Stepwise over the E major scale.
+:tune a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 76 ; val:steps "x...|....|....|....|....|....|....|....|x...|....|....|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 78 ; val:steps "....|..x.|....|....|....|....|....|....|....|..x.|....|....|x...|....|....|...." ; val:length 4 ] ,
+    [ val:key 73 ; val:steps "....|....|x...|....|x...|....|....|....|....|....|x...|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 71 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 74 ; val:steps "....|....|....|....|....|....|....|....|....|....|....|....|....|....|x...|...." ; val:length 6 ] .
+:hook a val:Pattern ; val:bars 4 ; val:hasLane
+    [ val:key 83 ; val:steps "X..x|....|....|....|....|....|....|....|X...|....|x...|....|....|....|....|...." ; val:length 4 ] ,
+    [ val:key 81 ; val:steps "....|..x.|....|....|X..x|....|....|....|....|..x.|....|..x.|....|....|....|...." ; val:length 3 ] ,
+    [ val:key 78 ; val:steps "....|....|x...|....|....|....|....|....|....|....|....|....|....|....|....|...." ; val:length 6 ] ,
+    [ val:key 76 ; val:steps "....|....|....|....|....|..x.|....|....|....|....|....|....|X...|....|....|...." ; val:length 6 ] ,
+    [ val:key 78 ; val:steps "....|....|....|....|....|....|x...|....|....|....|....|....|....|....|x...|...." ; val:length 6 ] .
+
+# How loosely each part is played
+:kit-feel    a val:Feel ; val:part "kit"    ; val:timing 6 ; val:velocity 5 ; val:swing 0.53 .
+:bass-feel   a val:Feel ; val:part "bass"   ; val:timing 7 ; val:velocity 4 .
+:guitar-feel a val:Feel ; val:part "guitar" ; val:timing 5 ; val:velocity 6 .
+:lead-feel   a val:Feel ; val:part "lead"   ; val:timing 8 ; val:velocity 6 .
+
+# Quiet hits between those of the kit's patterns, in every second bar of a section, so that it is not one bar over and over. val:amount is the share of the free
+# steps that are filled. Without val:section a fill is for the whole song. With val:vary true no two in a row are the same.
+:kit-ghosts a val:Fill ; val:part "kit" ; val:section "verse-2" ; val:every 2 ; val:amount 0.25 ; val:vary true .
+
+# The plan: which part plays which pattern in which section. This is the arrangement.
+:p1  a val:Play ; val:section "intro"    ; val:part "guitar" ; val:pattern :stabs .
+:p2  a val:Play ; val:section "intro"    ; val:part "kit"    ; val:pattern :rock-thin ; val:fromBar 3 .
+
+:p3  a val:Play ; val:section "verse"    ; val:part "kit"    ; val:pattern :rock-beat .
+:p4  a val:Play ; val:section "verse"    ; val:part "bass"   ; val:pattern :descend .
+:p5  a val:Play ; val:section "verse"    ; val:part "guitar" ; val:pattern :stabs .
+:p6  a val:Play ; val:section "verse"    ; val:part "lead"   ; val:pattern :tune ; val:fromBar 9 .
+
+:p7  a val:Play ; val:section "chorus"   ; val:part "kit"    ; val:pattern :rock-lift .
+:p8  a val:Play ; val:section "chorus"   ; val:part "bass"   ; val:pattern :descend .
+:p9  a val:Play ; val:section "chorus"   ; val:part "guitar" ; val:pattern :stabs .
+:p10 a val:Play ; val:section "chorus"   ; val:part "lead"   ; val:pattern :hook .
+
+:p11 a val:Play ; val:section "bridge"   ; val:part "kit"    ; val:pattern :rock-thin .
+:p12 a val:Play ; val:section "bridge"   ; val:part "bass"   ; val:pattern :rock-bass ; val:progression "E A B A" .
+:p13 a val:Play ; val:section "bridge"   ; val:part "guitar" ; val:pattern :rock-chords ; val:progression "E A B A" .
+
+:p14 a val:Play ; val:section "verse-2"  ; val:part "kit"    ; val:pattern :rock-beat .
+:p15 a val:Play ; val:section "verse-2"  ; val:part "bass"   ; val:pattern :descend .
+:p16 a val:Play ; val:section "verse-2"  ; val:part "guitar" ; val:pattern :stabs .
+:p17 a val:Play ; val:section "verse-2"  ; val:part "lead"   ; val:pattern :tune ; val:fromBar 9 .
+
+:p18 a val:Play ; val:section "chorus-2" ; val:part "kit"    ; val:pattern :rock-lift .
+:p19 a val:Play ; val:section "chorus-2" ; val:part "bass"   ; val:pattern :descend .
+:p20 a val:Play ; val:section "chorus-2" ; val:part "guitar" ; val:pattern :stabs .
+:p21 a val:Play ; val:section "chorus-2" ; val:part "lead"   ; val:pattern :hook .
+
+:p22 a val:Play ; val:section "outro"    ; val:part "kit"    ; val:pattern :rock-thin .
+:p23 a val:Play ; val:section "outro"    ; val:part "bass"   ; val:pattern :descend .
