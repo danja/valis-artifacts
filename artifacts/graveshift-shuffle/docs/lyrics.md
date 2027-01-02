@@ -119,4 +119,14 @@ To move a word, change the table and run it again.
   consonants come just before it, as a singer would place them. The bridge is spoken. Git ignores this folder.
 * `mixes/graveshift-shuffle-with-guide.mp3`: the same voice over the Reaper preview of the track.
 
+Since 2 January 2027 Valis can sing the same MIDI file itself, in a clearer voice: [Geckospeach](https://github.com/danbri/glitchcan-minigam) by
+[Dan Brickley](https://danbri.org). A speech recogniser got 12 % of the words wrong, against 34 % for the espeak-ng guide. To try it, name this part in
+the `val:hasPart` of `song.ttl`, then run `valis-song render song.ttl --only voice`, which writes `wavs/voice.wav`:
+
+```turtle
+:voice a val:Part ; val:index 5 ; val:singer "gecko" ; val:midi "midi/vocal-guide.mid" ; val:level -17 ; val:highpass 90 .
+```
+
+It sings the bridge too, on the two notes that give its rhythm there, where the espeak-ng guide speaks it. See [words](https://github.com/danja/valis/blob/main/docs/songs.md#words) in the Valis documentation.
+
 The verse melody is a suggestion, from B2 to B3 on notes that fit the chords. The chorus is the harp hook two octaves down.
