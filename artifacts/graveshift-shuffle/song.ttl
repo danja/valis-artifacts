@@ -1,0 +1,44 @@
+# song.ttl
+#
+# "Graveshift Shuffle": the layout and the mix. The notes are in score.ttl. See docs/songs.md in Valis for every term.
+
+@prefix val:  <http://purl.org/stuff/valis/> .
+@prefix :     <urn:song:graveshift-shuffle#> .
+
+:piece a val:Song ;
+    val:title "Graveshift Shuffle" ;
+    val:score "score.ttl" ;
+    val:tempo 140 ;
+    val:tonality "E major" ;
+    val:loudness -14 ;
+    val:tailSeconds 6 ;
+    val:hasSection :intro , :verse , :chorus , :bridge , :verse-2 , :chorus-2 , :outro ;
+    val:hasPart :kit , :bass , :guitar , :lead ;
+    val:hasReturn :lead-hall ;
+    val:hasPromise :bass-line , :drums-fire , :stabs-sparse , :chorus-hits , :outro-strips .
+
+# Sections: numbered from 1 in order. The level is a gain in dB on the whole mix.
+:intro    a val:Section ; val:index 1 ; val:bars 4 ; val:level 0 .
+:verse    a val:Section ; val:index 2 ; val:bars 16 ; val:level -1.5 .
+:chorus   a val:Section ; val:index 3 ; val:bars 16 ; val:level 0.5 .
+:bridge   a val:Section ; val:index 4 ; val:bars 8 ; val:level -1 .
+:verse-2  a val:Section ; val:index 5 ; val:bars 16 ; val:level -1 .
+:chorus-2 a val:Section ; val:index 6 ; val:bars 16 ; val:level 1 .
+:outro    a val:Section ; val:index 7 ; val:bars 8 ; val:level -1 .
+
+# Parts: no part may have the name of a section. The level is the loudness of the part where it plays, in dB.
+:kit    a val:Part ; val:index 1 ; val:circuit "circuits/drum-machine.ttl"   ; val:level -22.2 ; val:pan 0 ; val:highpass 35 .
+:bass   a val:Part ; val:index 2 ; val:circuit "circuits/six-string-bass.ttl" ; val:level -24.5 ; val:pan 0 ; val:highpass 30 .
+:guitar a val:Part ; val:index 3 ; val:circuit "circuits/nylon-guitar.ttl"    ; val:level -24 ; val:pan -0.2 ; val:highpass 150 .
+:lead   a val:Part ; val:index 4 ; val:circuit "circuits/harp.ttl"            ; val:level -22 ; val:pan -0.1 ; val:highpass 200 .
+
+:lead-hall a val:Return ; val:source :lead ; val:circuit "circuits/reverb-return.ttl" ; val:level -32 ; val:pan 0.35 .
+
+# Promises: what the song sets out to do, as figures that check_song tests. Each is named in the list at the top. Give val:atLeast, val:atMost or
+# both. val:measure is attacksPerBeat, offBeatPercent, loudnessLufs, barsPlayed or coveredPercent for a part or a part in a section;
+# attacksPerBeat, offBeatPercent, loudnessLufs or partsPlaying for a section; and rangeLu or loudnessLufs, with no part or section, for the song.
+:bass-line    a val:Promise ; val:part "bass" ; val:section "verse" ; val:measure "attacksPerBeat" ; val:atLeast 1.0 .
+:drums-fire   a val:Promise ; val:part "kit" ; val:section "verse" ; val:measure "attacksPerBeat" ; val:atLeast 3.0 .
+:stabs-sparse a val:Promise ; val:part "guitar" ; val:section "verse" ; val:measure "attacksPerBeat" ; val:atMost 0.5 .
+:chorus-hits  a val:Promise ; val:section "chorus" ; val:than "verse" ; val:measure "loudnessLufs" ; val:atLeast 1.0 .
+:outro-strips a val:Promise ; val:section "outro" ; val:measure "partsPlaying" ; val:atMost 2 .
